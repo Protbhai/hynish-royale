@@ -152,7 +152,7 @@ a{color:var(--accent)}
       <h2>Read the stamps</h2>
       <div class="legend small">
         <div><span class="stamp s-fact">Fact · on record</span><span>Real, from the project's records, with its source.</span></div>
-        <div><span class="stamp s-rep">Reported</span><span>Real, from a dated news report or a quoted order. A report is not a finding.</span></div>
+        <div><span class="stamp s-rep">Reported</span><span>Real, from a dated news report, a quoted order or a body's own record. A report is not a finding.</span></div>
         <div><span class="stamp s-blame">Blame · not proven</span><span>Invented chat. Somebody said it. Nobody showed it.</span></div>
         <div><span class="stamp s-trick">Trick</span><span>A move that wins the argument without answering it.</span></div>
         <div><span class="stamp s-short">Shortcut</span><span>Good for one flat. Paid for by the others.</span></div>
@@ -161,7 +161,7 @@ a{color:var(--accent)}
 
       <h2>Who are you in the group?</h2>
       <div class="avatars" id="avatars"></div>
-      <div class="card small" id="notice" style="margin-bottom:12px"><b>Parody. Nobody in the chat is real.</b> Every character, team and chat message in this game is invented, and so is every thread and its outcome. None stands for a real person, flat, tower, office, team or group, and a blame in this game is never a statement about anyone real. Where a chat line mentions a helpdesk, an admin, a court or a company, it means no particular one. Only the map and the cards stamped FACT or REPORTED are real, and each card shows its source. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.</div>
+      <div class="card small" id="notice" style="margin-bottom:12px"><b>Parody. Nobody in the chat is real.</b> Every character, team and chat message in this game is invented, and so is every thread and its outcome. None stands for a real person, flat, tower, office, team or group, and a blame in this game is never a statement about anyone real. Where a chat line mentions a helpdesk, an admin, a court or a company, it means no particular one. Only two things here come from real records: the map, which is traced from the approved plan, and the cards stamped FACT or REPORTED. Each card shows its source. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.</div>
       <button class="btn" id="start">Enter the society</button>
       <p style="margin-top:10px"><button class="btn ghost" id="how">How it works and where the facts come from</button></p>
     </div>
@@ -183,7 +183,7 @@ a{color:var(--accent)}
         <div class="pill heat"><span>🌡 Group heat</span><b id="h-heat">20</b><div class="bar"><i id="b-heat"></i></div></div>
         <div class="pill"><span>👁 Tricks caught</span><b id="h-eye">0</b></div>
       </div>
-      <div class="par">Parody · every character, thread and chat message is invented · only the map and FACT / REPORTED cards are real</div>
+      <div class="par">Parody · every character, thread and chat message is invented · only the plan-traced map and FACT / REPORTED cards come from real records</div>
     </div>
     <div id="world">
       <canvas id="cv" role="img" aria-label="A simple 3D view of the society: twelve towers around a central green. Tap the ground to walk."></canvas>
@@ -206,7 +206,7 @@ a{color:var(--accent)}
   <p><b>The numbers.</b> <b>⭐ My win</b> is yours alone. <b>🏢 Our society</b> belongs to everyone. <b>🌡 Group heat</b> rises with every fight; at 100 the group gets locked. You can win the group and still lose the society.</p>
   <h2>Where the facts come from</h2>
   <p>The 3D layout is a schematic traced from the approved site plan of the housing project at Plot GH-08A, Sector-1, Greater Noida West. Positions and shapes are approximate, and what was built may differ from what was approved.</p>
-  <p>Cards stamped <span class="stamp s-fact">Fact · on record</span> come from that plan, the project's records, the Deed of Declaration of 3 Dec 2015 (a copy circulated to members), and court or authority records. Cards stamped <span class="stamp s-rep">Reported</span> come from dated news reports, or from orders known only as quoted. All are as held in the <a href="https://protbhai.github.io/hynish-archive/" target="_blank" rel="noopener">Hynish Archive (public edition)</a> and found by 4 Nov 2026; things may have changed since. A news report says what was reported, not what was proved. The number 1,312 is the count of homes in the approved plan; other listings give slightly different counts.</p>
+  <p>Cards stamped <span class="stamp s-fact">Fact · on record</span> come from that plan, the project's records, the Deed of Declaration of 3 Dec 2015 (a copy circulated to members), and court or authority records. Cards stamped <span class="stamp s-rep">Reported</span> come from dated news reports, from orders known only as described elsewhere, or from a body's own record. All are as held in the <a href="https://protbhai.github.io/hynish-archive/" target="_blank" rel="noopener">Hynish Archive (public edition)</a> and found by 4 Nov 2026; things may have changed since. A news report says what was reported, not what was proved. The number 1,312 is the count of homes in the approved plan; other listings give slightly different counts.</p>
   <p id="notice2"></p>
   <p class="small muted">No accounts, no tracking, no cookies, no chat between players. Your best score stays in this browser.</p>
   <form method="dialog"><button class="btn">Close</button></form>
@@ -249,16 +249,14 @@ var RECORDS = [
  ["13 May 2024","rep","Residents protested over the swimming pool and said it had never been opened.","News report of residents' claims; a claim, not a finding"],
  ["27 May 2024","rep","Residents protested over power cuts. The power company said a transformer inside the society was damaged.","News report"],
  ["26 Jun 2024","rep","During a water shortage, a delegation from the society met the local MP.","News report"],
- ["7 Sep 2024","fact","Maintenance passed from the builder to the owners' association. The electricity connection was not part of it.","Association record"],
+ ["7 Sep 2024","rep","Maintenance passed from the builder to the owners' association. The electricity connection was not part of it.","The association's own record"],
  ["7 Dec 2024","rep","Residents said a lift in one tower fell from the 3rd floor to the ground. No injury was reported.","News report"],
- ["22 Mar 2025","fact","An association election was held. Its validity was then disputed before the authorities and the High Court.","Court record"],
- ["1 Aug 2025","fact","The High Court set aside an order in the election dispute and sent it back for a fresh hearing. It gave no final ruling on the election itself.","Court record"],
+ ["22 Mar 2025","fact","An association election was held on this date. It has been in dispute since, before the Deputy Registrar, the SDM and the High Court. A petition was pending in the High Court when checked on 3 Nov 2026.","Court records and the court's status page"],
  ["14 Aug 2025","rep","Flooding was reported in the basement market after rain.","News report"],
- ["9 Apr 2026","rep","The High Court disposed of a petition by home-buyers of Towers 11 and 12 about their sub-leases, with no view on the merits. It asked the Authority to decide their request, preferably within three months.","Court order, as quoted in reports and in a later official order"],
+ ["9 Apr 2026","rep","The High Court disposed of a petition by home-buyers of Towers 11 and 12 about their sub-leases, with no view on the merits. It asked the Authority to decide their request, preferably within three months.","Court order, as described in the Authority's order of 15 Jul 2026"],
  ["12 May 2026","rep","Residents said registry was still pending for about 300 families in two towers.","News report"],
  ["15 Jul 2026","fact","The Authority ordered that completion be obtained for Towers 11 and 12 and sub-leases be executed for their home-buyers within three months.","Official order"],
- ["23 Jul 2026","rep","A metro link to Greater Noida West was approved by the Public Investment Board. It awaits Cabinet approval.","News report, area context"],
- ["3 Nov 2026","fact","A new petition about the association election was registered in the High Court. It was pending when checked on 3 Nov 2026.","Court status page"]
+ ["23 Jul 2026","rep","A metro link to Greater Noida West was approved by the Public Investment Board. It awaits Cabinet approval.","News report, area context"]
 ];
 /* Schematic of the plot, traced from the approved site plan (units are roughly metres). */
 var STRUCT = {size:[244.5,122.7], commercial:[[12.9,10.5,25.3,37.1]], loop:[55.7,49.2,148.5,27.4], green:[61.3,54.1,136.4,17.8],
@@ -332,7 +330,7 @@ var FLAV = [
   {id:"counterq", label:"Ask where THEY were", text:"Pehle ye batao jab ye sab shuru hua tha tab AAP kaha the?? tab to kisi ne awaz nai uthayi", me:8, soc:-4, heat:9, atk:3, why:"You answered a question with a question nobody can go back and answer. The first question is still open.", trick:"timemachine"}
 ];
 /* kind: quiet = an everyday thing that stays broken; loud = a fight about people.
-   at = where the thread breaks out on the map. Chat lines are typed the way a society group types:
+   Chat lines are typed the way a society group types:
    Hinglish, short forms, loose spelling. Every one of them is invented. */
 var QUESTS = [
  {id:"lift", icon:"🛗", title:"The Lift That Stopped", kind:"quiet", fact:"lift",
