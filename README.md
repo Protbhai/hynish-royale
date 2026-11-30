@@ -1,11 +1,13 @@
 # Hynish Royale
 
-A small browser game. Walk a simple 3D society, read what is on paper, and try to win the group chat without wrecking the place.
+Rule pehle, flat baad me.
+
+A small browser game about fairness between neighbours. Each round is one invented fight over something shared: a lift, a court, a garbage pickup, a party's music. You pick the rule first. Then a lottery tells you which home you are, and every window in a simple 3D model changes colour to show how that imaginary home fared.
 
 Play: https://protbhai.github.io/hynish-royale/
 
-**Parody. Nobody in the chat is real.** Every character, team and chat message in this game is invented, and so is every thread and its outcome. None stands for a real person, flat, tower, office, team or group, and a blame in this game is never a statement about anyone real. Where a chat line mentions a helpdesk, an admin, a court or a company, it means no particular one. Only two things here come from real records: the map, which is traced from the approved plan, and the cards stamped FACT or REPORTED. Each card shows its source. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.
+**Parody. Nothing here is real except the map.** Every character, home, proposal, rule, chat line, score and window colour in this game is invented. None stands for a real person, flat, tower, office or group, and nothing here says what happens in any real society. The only real thing is the layout of the 3D model, a rough schematic traced from a site plan, with approximate positions and shapes. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.
 
-The map is a schematic traced from the approved site plan of the housing project at Plot GH-08A, Sector-1, Greater Noida West. Positions and shapes are approximate, and what was built may differ from what was approved. FACT and REPORTED cards come from the project's records, the Deed of Declaration of 3 Dec 2015, court or authority records, dated news reports and, where marked, a body's own record, as held in the Hynish Archive (public edition) and found by 4 Nov 2026; things may have changed since. A news report says what was reported, not what was proved.
+The layout is a rough schematic traced from the site plan of a housing project at Plot GH-08A, Sector-1, Greater Noida West. Positions and shapes are approximate.
 
 One static page, no libraries. No accounts, no tracking, no cookies, no chat between players. The best score stays in the player's own browser.
