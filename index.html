@@ -5,9 +5,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hynish Royale</title>
-<meta name="description" content="1,312 flats. One group. Can you win the group without wrecking the society? A parody game about housing-society group chats.">
+<meta name="description" content="Walk a 3D society, read what is on paper, and try to win the group without wrecking the place. A parody game. Every character is invented.">
 <meta property="og:title" content="Hynish Royale">
-<meta property="og:description" content="1,312 flats. One group. Can you win without wrecking it? A parody game. Every character is invented.">
+<meta property="og:description" content="Walk the society in 3D. See what is on paper. Can you win the group without wrecking the place? A parody game; every character is invented.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
 <style>
@@ -17,6 +17,7 @@
   --blame:#b45309; --blame-bg:#fff1dc; --fact:#0f7a3d; --fact-bg:#e2f6e9;
   --trick:#7a3cf0; --trick-bg:#efe6ff; --fix:#0b63c7; --fix-bg:#e2efff;
   --short:#b4233c; --short-bg:#ffe6ea; --move:#56504a; --move-bg:#e6e9f2;
+  --rep:#365a8c; --rep-bg:#e3ecf9;
   --good:#0f7a3d; --bad:#b4233c; --shadow:0 1px 2px rgba(0,0,0,.08);
 }
 @media (prefers-color-scheme: dark){
@@ -26,6 +27,7 @@
     --blame:#f4a94a; --blame-bg:#3b2a12; --fact:#5fd08a; --fact-bg:#143021;
     --trick:#b79cff; --trick-bg:#2a2144; --fix:#7fb6ff; --fix-bg:#14283f;
     --short:#ff8a9b; --short-bg:#3d1820; --move:#c9c1b5; --move-bg:#262b38;
+    --rep:#9cc0f2; --rep-bg:#17263b;
     --good:#5fd08a; --bad:#ff8a9b; --shadow:0 1px 2px rgba(0,0,0,.5);
   }
 }
@@ -33,12 +35,13 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit}
-#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--bg)}
+#app{max-width:720px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--bg)}
 .screen{display:none;flex:1;flex-direction:column;min-height:100dvh}
 .screen.on{display:flex}
 .pad{padding:20px 16px}
 h1{font-size:2.3rem;line-height:1.05;margin:.2em 0 .1em;letter-spacing:-.02em}
 h2{font-size:1.2rem;margin:1.2em 0 .4em}
+h3{margin:.1em 0 .3em;font-size:1.05rem}
 p{margin:.5em 0}
 .muted{color:var(--muted)}
 .small{font-size:.86rem}
@@ -46,7 +49,7 @@ p{margin:.5em 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.05rem;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
-.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{padding:9px 12px;font-size:.92rem}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
 .legend{display:grid;gap:8px;margin:10px 0}
@@ -57,6 +60,7 @@ p{margin:.5em 0}
 .s-trick{color:var(--trick);background:var(--trick-bg);border:1px solid var(--trick)}
 .s-fix{color:var(--fix);background:var(--fix-bg);border:1px solid var(--fix)}
 .s-short{color:var(--short);background:var(--short-bg);border:1px solid var(--short)}
+.s-rep{color:var(--rep);background:var(--rep-bg);border:1px solid var(--rep)}
 .s-move,.s-proof{color:var(--move);background:var(--move-bg);border:1px solid var(--line)}
 .avatars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
 .avatar{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;cursor:pointer}
@@ -64,19 +68,25 @@ p{margin:.5em 0}
 .avatar b{display:block}
 .avatar .e{font-size:1.6rem}
 /* game */
-.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 12px 8px}
+.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 12px 6px}
 .top .title{display:flex;align-items:center;gap:10px}
-.top .ga{width:38px;height:38px;border-radius:50%;background:var(--trick-bg);display:grid;place-items:center;font-size:1.3rem;flex:none}
+.top .ga{width:34px;height:34px;border-radius:50%;background:var(--trick-bg);display:grid;place-items:center;font-size:1.2rem;flex:none}
 .top .name{font-weight:800;line-height:1.1}
 .top .sub{font-size:.8rem;color:var(--muted)}
 .top .help{margin-left:auto;border:1px solid var(--line);background:transparent;border-radius:50%;width:34px;height:34px;cursor:pointer;font-weight:800}
-.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.pill{background:var(--bg);border-radius:10px;padding:5px 6px;font-size:.72rem;color:var(--muted);line-height:1.2;overflow:hidden}
-.pill b{display:block;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.pill{background:var(--bg);border-radius:10px;padding:4px 6px;font-size:.7rem;color:var(--muted);line-height:1.2;overflow:hidden}
+.pill b{display:block;color:var(--ink);font-size:.98rem;font-variant-numeric:tabular-nums}
 .bar{height:4px;border-radius:2px;background:var(--line);margin-top:3px;overflow:hidden}
 .bar i{display:block;height:100%;width:50%;background:var(--accent);transition:width .4s}
 .pill.soc .bar i{background:var(--fact)} .pill.heat .bar i{background:var(--blame)}
-.chat{flex:1;padding:12px 12px 8px;display:flex;flex-direction:column;gap:7px;overflow-anchor:none}
+.par{font-size:.68rem;color:var(--muted);margin-top:5px}
+#world{position:relative;display:none;background:#cfe0ee}
+#cv{display:block;width:100%;touch-action:none;cursor:grab}
+.hint{position:absolute;left:10px;right:10px;top:10px;background:rgba(20,22,30,.82);color:#fff;border-radius:12px;padding:10px 12px;font-size:.86rem;pointer-events:none;transition:opacity .5s}
+.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
+.zoom button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow)}
+.chat{flex:1;padding:12px 12px 8px;display:none;flex-direction:column;gap:7px;overflow-anchor:none}
 .sys{align-self:center;background:var(--move-bg);color:var(--muted);font-size:.78rem;border-radius:8px;padding:4px 10px;text-align:center;max-width:92%}
 .sys.big{font-size:.95rem;font-weight:700;color:var(--ink);padding:8px 12px}
 .msg{max-width:86%;background:var(--them);border-radius:4px 14px 14px 14px;padding:7px 10px 8px;box-shadow:var(--shadow);align-self:flex-start;animation:pop .18s ease-out}
@@ -93,11 +103,14 @@ p{margin:.5em 0}
 .up{color:var(--good)} .down{color:var(--bad)}
 .ledger .why{color:var(--muted);margin-top:3px}
 .qcard{align-self:stretch}
-.qcard h3{margin:.1em 0 .3em;font-size:1.05rem}
 .stand{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
 .stand li{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:8px}
 .stand li.you{background:var(--me);font-weight:700}
 .stand li.gone{text-decoration:line-through;color:var(--muted)}
+.ev{display:grid;gap:6px;margin-top:8px}
+.ev div{border-left:3px solid var(--rep);padding:2px 0 2px 8px;font-size:.86rem}
+.ev div.rec{border-left-color:var(--fact)}
+.ev .d{font-weight:700}
 .dock{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;gap:8px}
 .dock .ask{font-size:.86rem;color:var(--muted)}
 .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer}
@@ -105,7 +118,6 @@ p{margin:.5em 0}
 .opt .stamp{margin-bottom:3px}
 .opt .t{display:block}
 .opt .g{display:block;font-size:.8rem;color:var(--muted)}
-/* end */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .tile b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
@@ -114,10 +126,13 @@ p{margin:.5em 0}
 .mirror .ok{color:var(--good);font-weight:700} .mirror .no{color:var(--bad);font-weight:700}
 ul.say{padding-left:1.1em;margin:.4em 0}
 ul.say li{margin:.45em 0}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);max-width:520px;width:calc(100% - 24px);padding:16px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);max-width:520px;width:calc(100% - 24px);padding:16px;max-height:86dvh;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 a{color:var(--accent)}
 .banner{background:var(--trick-bg);border:1px solid var(--trick);border-radius:12px;padding:10px 12px;margin:10px 0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 4px;cursor:pointer;font-size:.86rem}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--trick-bg);font-weight:700}
 @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){.msg{animation:none}.bar i{transition:none}}
 </style>
@@ -129,15 +144,16 @@ a{color:var(--accent)}
     <div class="pad">
       <div class="crown" aria-hidden="true">👑</div>
       <h1>Hynish Royale</h1>
-      <p><b>1,312 flats. One group. One reputation survives.</b></p>
-      <p class="muted">1,312 flat. Ek group. Izzat sirf ek ki bachegi.</p>
-      <p class="muted">A parody game about what we do to each other in the society group, and what stays broken while we do it.</p>
+      <p><b>1,312 flats on paper. One group. One reputation survives.</b></p>
+      <p class="muted">Kaagaz pe 1,312 flat. Ek group. Izzat sirf ek ki bachegi.</p>
+      <p class="muted">Walk the society in 3D. Read what is on paper. Then see what the group does with its time.</p>
       <div id="challenge"></div>
 
       <h2>Read the stamps</h2>
       <div class="legend small">
-        <div><span class="stamp s-blame">Blame · not proven</span><span>Somebody said it. Nobody showed it.</span></div>
         <div><span class="stamp s-fact">Fact · on record</span><span>Real, from the project's records, with its source.</span></div>
+        <div><span class="stamp s-rep">Reported</span><span>Real, from a dated news report. A report is not a finding.</span></div>
+        <div><span class="stamp s-blame">Blame · not proven</span><span>Invented chat. Somebody said it. Nobody showed it.</span></div>
         <div><span class="stamp s-trick">Trick</span><span>A move that wins the argument without answering it.</span></div>
         <div><span class="stamp s-short">Shortcut</span><span>Good for one flat. Paid for by the others.</span></div>
         <div><span class="stamp s-fix">Fix</span><span>The boring thing that actually helps.</span></div>
@@ -145,14 +161,14 @@ a{color:var(--accent)}
 
       <h2>Who are you in the group?</h2>
       <div class="avatars" id="avatars"></div>
-      <div class="card small" id="notice" style="margin-bottom:12px"><b>Parody. Nobody here is real.</b> Every character, panel and message in this game is invented. None stands for a real person, flat, office, panel or group, and a blame in this game is never a statement about anyone real. Where a line mentions a helpdesk, a court or a company, it means no particular one. Only cards stamped FACT are real, and each shows its source. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.</div>
-      <button class="btn" id="start">Join the group</button>
+      <div class="card small" id="notice" style="margin-bottom:12px"><b>Parody. Nobody in the chat is real.</b> Every character, panel and chat message in this game is invented. None stands for a real person, flat, office, panel or group, and a blame in this game is never a statement about anyone real. Where a chat line mentions a helpdesk, an admin, a court or a company, it means no particular one. Only cards stamped FACT or REPORTED are real, and each shows its source. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.</div>
+      <button class="btn" id="start">Enter the society</button>
       <p style="margin-top:10px"><button class="btn ghost" id="how">How it works and where the facts come from</button></p>
     </div>
   </section>
 
   <section class="screen" id="s-game">
-    <div class="top">
+    <div class="top" id="top">
       <div class="title">
         <div class="ga" aria-hidden="true">👑</div>
         <div>
@@ -161,13 +177,18 @@ a{color:var(--accent)}
         </div>
         <button class="help" id="help2" aria-label="How it works">?</button>
       </div>
-      <div class="hud" aria-live="off">
+      <div class="hud">
         <div class="pill me"><span>⭐ My win</span><b id="h-me">20</b><div class="bar"><i id="b-me"></i></div></div>
         <div class="pill soc"><span>🏢 Our society</span><b id="h-soc">60</b><div class="bar"><i id="b-soc"></i></div></div>
         <div class="pill heat"><span>🌡 Group heat</span><b id="h-heat">20</b><div class="bar"><i id="b-heat"></i></div></div>
         <div class="pill"><span>👁 Tricks caught</span><b id="h-eye">0</b></div>
       </div>
-      <div class="muted" style="font-size:.7rem;margin-top:6px">Parody · every character and message is invented · only FACT cards are real</div>
+      <div class="par">Parody · every character and chat message is invented · only FACT and REPORTED cards are real</div>
+    </div>
+    <div id="world">
+      <canvas id="cv" role="img" aria-label="A simple 3D view of the society: twelve towers around a central green. Tap the ground to walk."></canvas>
+      <div class="hint" id="hint"></div>
+      <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
     </div>
     <div class="chat" id="chat" role="log" aria-live="polite"></div>
     <div class="dock" id="dock"></div>
@@ -180,26 +201,88 @@ a{color:var(--accent)}
 
 <dialog id="dlg">
   <h2 style="margin-top:0">How it works</h2>
-  <p>Six members start in the group: you and five rivals. After each thread, the member with the lowest <b>⭐ My win</b> leaves the group. The last thread is a duel.</p>
-  <p>Every reply moves three numbers. <b>⭐ My win</b> is yours alone. <b>🏢 Our society</b> belongs to everyone. <b>🌡 Group heat</b> rises with every fight; at 100 the admin locks the group.</p>
-  <p>You can win the group and still lose the society. The end screen shows both.</p>
+  <p><b>Walk.</b> Tap the ground to walk, drag to look around, pinch or use + and − to zoom. Boards marked 📋 show what is on paper for that spot. Reading one gives you a card.</p>
+  <p><b>The group.</b> A 📱 marks where the group is blowing up. Six members start: you and five rivals. After each thread the member with the lowest <b>⭐ My win</b> leaves the group, except that you are spared once, on the first thread. The last thread is a duel.</p>
+  <p><b>The numbers.</b> <b>⭐ My win</b> is yours alone. <b>🏢 Our society</b> belongs to everyone. <b>🌡 Group heat</b> rises with every fight; at 100 the group gets locked. You can win the group and still lose the society.</p>
+  <p><b>Meanwhile.</b> Each thread covers a few real months. When it closes, you see what was on the public record in those months.</p>
   <h2>Where the facts come from</h2>
-  <p>Cards stamped <span class="stamp s-fact">Fact · on record</span> come from records of the housing project at Plot GH-08A, Sector-1, Greater Noida West: the approved plan and project records, and the Deed of Declaration of 3 Dec 2015 (a copy circulated to members), as held in the <a href="https://protbhai.github.io/hynish-archive/" target="_blank" rel="noopener">Hynish Archive (public edition)</a> and found by 4 Nov 2026. A plan shows what was approved; what was built may differ. The number 1,312 is the count of homes in the approved plan; other listings give slightly different counts.</p>
-  <p><b>Parody. Nobody here is real.</b> Every character, panel and message in this game is invented. None stands for a real person, flat, office, panel or group, and a blame in this game is never a statement about anyone real. Where a line mentions a helpdesk, a court or a company, it means no particular one. Only cards stamped FACT are real, and each shows its source. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.</p>
-  <p class="small muted">No accounts, no tracking, no cookies. Your best score is kept only in this browser.</p>
+  <p>The 3D layout is a schematic traced from the approved site plan of the housing project at Plot GH-08A, Sector-1, Greater Noida West. Positions and shapes are approximate, and what was built may differ from what was approved.</p>
+  <p>Cards stamped <span class="stamp s-fact">Fact · on record</span> come from that plan, the project's records and the Deed of Declaration of 3 Dec 2015 (a copy circulated to members). Cards stamped <span class="stamp s-rep">Reported</span> come from dated news reports and court or authority records. All are as held in the <a href="https://protbhai.github.io/hynish-archive/" target="_blank" rel="noopener">Hynish Archive (public edition)</a> and found by 4 Nov 2026. A news report says what was reported, not what was proved. The number 1,312 is the count of homes in the approved plan; other listings give slightly different counts.</p>
+  <p id="notice2"></p>
+  <p class="small muted">No accounts, no tracking, no cookies, no chat between players. Your ticks and best score stay in this browser.</p>
   <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
+<dialog id="board"></dialog>
 
 <script>
 /*ENGINE-START*/
 var HR = (function(){
 "use strict";
 var AS_OF = "4 Nov 2026";
+/* Facts a thread can use. Text is the record only. */
 var FACTS = {
   lift:  {text:"The Deed of Declaration lists 2 lifts per tower in Towers 1 to 7 and 3 per tower in Towers 8 to 12.", source:"Deed of Declaration (Form A), copy circulated to members", recordDate:"3 Dec 2015", asOf:AS_OF},
-  park:  {text:"The approved plan has 1,132 car parking spaces. The minimum required was 1,003.", source:"Approved plan and project records", recordDate:"", asOf:AS_OF},
-  homes: {text:"The approved plan has 1,312 homes in 12 towers.", source:"Approved plan and project records", recordDate:"", asOf:AS_OF}
+  homes: {text:"The approved plan has 1,312 homes in 12 towers.", source:"Approved site plan and project records", recordDate:"", asOf:AS_OF}
 };
+var PLAN = "Approved site plan and project records";
+var DEED = "Deed of Declaration (Form A), 3 Dec 2015, copy circulated to members";
+/* Boards on the map: what is on paper for that spot. card = the FACTS key a thread can use. */
+var BOARDS = [
+  {id:"gate", at:[8,52], icon:"🚪", title:"The Gate", card:"homes", source:PLAN,
+   facts:["The approved plan has 1,312 homes in 12 towers, for a projected 5,904 people.","The plan shows three entries, all from service roads."]},
+  {id:"lift", at:[143,48], icon:"🛗", title:"Lift Lobby", card:"lift", source:DEED,
+   facts:["The Deed of Declaration lists 2 lifts per tower in Towers 1 to 7 and 3 per tower in Towers 8 to 12."]},
+  {id:"park", at:[48,53], icon:"🅿️", title:"Parking Ramp", source:PLAN,
+   facts:["The approved plan has 1,132 car parking spaces: 228 in the stilt, 188 on the podium and 716 in the basement. The minimum required was 1,003.","It also has 650 two-wheeler spaces."]},
+  {id:"green", at:[129,63], icon:"🌳", title:"Central Green", source:PLAN+"; "+DEED,
+   facts:["The approved plan provides 10,326 sq m of green area. The requirement was 10,310 sq m.","The Deed of Declaration lists lawns of 875 sq m and a play area of 250 sq m among the common facilities."]},
+  {id:"club", at:[36,85], icon:"🏊", title:"Club and Pool", source:DEED,
+   facts:["The Deed of Declaration lists a club of 960 sq m, a swimming pool of 213 sq m, a basketball court of 428 sq m and two badminton courts among the common facilities."]},
+  {id:"fire", at:[196,76], icon:"🚒", title:"Fire-Tender Road", source:PLAN,
+   facts:["The approved plan shows 6-metre-wide fire-tender roads around and between the blocks."]},
+  {id:"power", at:[150,8], icon:"⚡", title:"DG Yard", source:PLAN,
+   facts:["The site plan gives a total electrical load of 1,900 kVA and recommends DG sets of 2 × 500 kVA and 4 × 320 kVA."]},
+  {id:"t10", at:[115,81], icon:"📜", title:"Tower 10", source:"Authority completion certificate, 31 Oct 2018 (project record)",
+   facts:["The Authority issued Tower 10's completion certificate on 31 Oct 2018."]}
+];
+/* What was on the public record while each thread ran. kind: record | court | report | claim | context */
+var WINDOWS = [
+ {label:"April to September 2024", start:"Apr 2024", ev:[
+   ["13 May 2024","claim","Residents protested over the swimming pool and said it had never been opened.","News report of residents' claims"],
+   ["27 May 2024","report","Residents protested over power cuts. The power company said a transformer inside the society was damaged.","News report"],
+   ["26 Jun 2024","report","During a water shortage, a delegation from the society met the local MP.","News report"],
+   ["7 Sep 2024","record","Maintenance passed from the builder to the owners' association.","Association record"]]},
+ {label:"October 2024 to March 2025", start:"Oct 2024", ev:[
+   ["7 Dec 2024","report","Residents said a lift in one tower fell from the 3rd floor to the ground. No injury was reported.","News report"],
+   ["22 Mar 2025","court","An association election was held. Its validity was then disputed before the authorities and the High Court.","Court record"]]},
+ {label:"April to September 2025", start:"Apr 2025", ev:[
+   ["1 Aug 2025","court","The High Court set aside an order in the election dispute and sent it back for a fresh hearing. It gave no final ruling on the election itself.","Court record"],
+   ["14 Aug 2025","report","Flooding was reported in the basement market after rain.","News report"]]},
+ {label:"October 2025 to April 2026", start:"Oct 2025", ev:[
+   ["7 Apr 2026","context","Across Greater Noida, the power company reported 91 societies moved to individual connections under a regulator's order.","News report, area context"],
+   ["9 Apr 2026","court","The High Court disposed of a petition by home-buyers of Towers 11 and 12 about their sub-leases, with no view on the merits. It asked the Authority to decide their request, preferably within three months.","Court record"]]},
+ {label:"May to November 2026", start:"May 2026", ev:[
+   ["12 May 2026","report","Residents said registry was still pending for about 300 families in two towers.","News report"],
+   ["15 Jul 2026","record","The Authority ordered that completion be obtained for Towers 11 and 12 and sub-leases be executed for their home-buyers within three months.","Official order"],
+   ["23 Jul 2026","context","A metro link to Greater Noida West was approved by the Public Investment Board. It awaits Cabinet approval.","News report, area context"],
+   ["3 Nov 2026","court","A new petition about the association election was registered in the High Court and is pending.","Court status"]]}
+];
+/* Schematic of the plot, traced from the approved site plan (units are roughly metres). */
+var STRUCT = {size:[244.5,122.7], commercial:[[12.9,10.5,25.3,37.1]], loop:[55.7,49.2,148.5,27.4], green:[61.3,54.1,136.4,17.8],
+  entries:[["Entry 1",0,9.7],["Entry 2",0,58.1],["Entry 3",198.5,122.7]],
+  towers:[
+   {id:"T1",floors:14,parts:[[40.3,23.4,38.7,14.5],[51.6,14.5,16.1,30.7]]},
+   {id:"T2",floors:14,parts:[[80.7,22.6,42.0,12.9],[95.2,13.7,16.1,29.9]]},
+   {id:"T3",floors:14,parts:[[123.5,20.2,37.9,16.1],[135.6,12.9,16.1,31.5]]},
+   {id:"T4",floors:14,parts:[[162.2,17.8,28.2,18.6],[169.5,11.3,14.5,32.3]]},
+   {id:"T5",floors:14,parts:[[204.2,22.1,33.9,12.3],[215.0,11.3,12.3,33.9]],rot:45,c:[221.1,28.2]},
+   {id:"T6",floors:14,parts:[[206.6,58.4,33.9,12.3],[217.4,47.6,12.3,33.9]],rot:45,c:[223.5,64.6]},
+   {id:"T7",floors:14,parts:[[207.4,93.9,33.9,12.3],[218.2,83.1,12.3,33.9]],rot:45,c:[224.3,100.1]},
+   {id:"T8",floors:24,parts:[[161.4,96.8,31.5,14.5],[167.9,85.5,16.1,29.1]]},
+   {id:"T9",floors:24,parts:[[135.6,96.8,25.8,14.5],[142.0,88.0,12.9,26.6]]},
+   {id:"T10",floors:20,parts:[[95.2,92.8,39.5,14.5],[105.7,84.7,19.4,29.9]]},
+   {id:"T11",floors:20,parts:[[55.7,92.0,39.5,14.5],[67.0,84.7,16.1,29.9]]},
+   {id:"T12",floors:21,parts:[[16.9,96.8,38.7,12.9],[28.2,90.4,16.1,24.2]]}]};
 var TRICKS = {
   timemachine:{name:"Time-Machine Question", what:"Answers a question with a question about the past. Nobody can go back and answer it, so the first question stays open."},
   whatabout:{name:"Whataboutism", what:"Answers a complaint with a different complaint."},
@@ -216,7 +299,8 @@ var TRICKS = {
   hijack:{name:"Topic Hijack", what:"Turns a broken thing into a vote appeal. The broken thing stays broken."},
   doomsday:{name:"Doomsday Forecast", what:"Predicts a disaster to end the discussion."},
   exit:{name:"Dramatic Exit", what:"Leaves the group to win. Returns within the hour."},
-  strawman:{name:"Twisted Reply", what:"Replies to something you never said. Now you are busy defending a line that was never yours."}
+  strawman:{name:"Twisted Reply", what:"Replies to something you never said. Now you are busy defending a line that was never yours."},
+  senior:{name:"Old-Resident Card", what:"'I have lived here longest, so I decide.' Years of stay do not settle a question."}
 };
 var RIVALS = [
   {id:"caps", name:"CAPS LOCK ji", e:"📢", color:"#c2410c", style:"loud"},
@@ -244,8 +328,7 @@ var GAGS = [
   ["Half Reader","Congratulations 🎉🎉 bahut badhiya"],
   ["Half Reader","Ye kis tower ki baat chal rhi h?? upar ka padha nai maine"],
   ["Kab Hai Ji","Meeting kab h?? koi time bata do pls"],
-  ["Kab Hai Ji","Itna lamba msg.. koi short me bata do kya likha h"],
-  ["Deleted","🚫 Ye msg delete kr diya gaya"]
+  ["Kab Hai Ji","Itna lamba msg.. koi short me bata do kya likha h"]
 ];
 var FLAV = [
   {id:"caps", label:"ALL CAPS", text:"LAST TIME PUCH RHA HU.. JAWAB DO!!! KOI SUN BHI RHA H YA NAI???", me:7, soc:-3, heat:10, atk:2, why:"Loud. It worked, a little. The thread got hotter for everyone."},
@@ -256,13 +339,15 @@ var FLAV = [
   {id:"counterq", label:"Ask where THEY were", text:"Pehle ye batao jab ye sab shuru hua tha tab AAP kaha the?? tab to kisi ne awaz nai uthayi", me:8, soc:-4, heat:9, atk:3, why:"You answered a question with a question nobody can go back and answer. The first question is still open.", trick:"timemachine"}
 ];
 /* kind: quiet = an everyday thing that stays broken; loud = a fight about people.
-   Chat lines are typed the way a society group types: Hinglish, short forms, loose spelling. Every one of them is invented. */
+   at = where the thread breaks out on the map. Chat lines are typed the way a society group types:
+   Hinglish, short forms, loose spelling. Every one of them is invented. */
 var QUESTS = [
- {id:"lift", icon:"🛗", title:"The Lift That Stopped", kind:"quiet", fact:"lift",
+ {id:"lift", icon:"🛗", title:"The Lift That Stopped", kind:"quiet", fact:"lift", at:[88,48], place:"a tower lobby",
   open:["help","Lift no. 2 aaj service ke liye band rahegi. 🙏"], chatter:["Aaj seedhi se hi 😅","Any update??"],
   r1:{atk:"Lift isliye kharab h kyuki AAPKE floor wale har weekend usme furniture chadhate h.. sabko pta h",
       blame:"Mere floor wale?? aapke floor pe to roz subah 10 min gate pakad ke khade rehte h log.. usi se kharab hui h",
-      alt:"1 min ruko.. pehle dekh leta hu papers me lifts ke bare me likha kya h",
+      check:"1 min ruko.. pehle dekh leta hu papers me lifts ke bare me likha kya h",
+      alt:"Kisi ne dekha h furniture chadhate hue?? ya bas andaza h",
       log:"Lift pe jo helpline no. likha h waha call kr diya.. unhone jo time bataya wo niche daal rha hu 🙏"},
   r2:{txt:"Lift kharab h?? ISILIYE bolta hu is baar sahi panel ko vote do.. tabhi kuch thik hoga warna aise hi chalega", trick:"hijack", wrong:["blurry","halo"]},
   r3:{setup:"One lift works. Your groceries are downstairs. Six floors are waiting.",
@@ -271,30 +356,29 @@ var QUESTS = [
       fact:"To ladne ki jagah ek hi seedha sawal puchte h.. band wali lift kis date ko chalu hogi??",
       proof:"Service wale ne kya bataya h kisi ko pta h kya?? yaha likh do pls",
       fix:"Dhang se krte h.. ek banda service wale se date puche aur yaha daale, baaki log tab tak lift me bhari saman na chadhaye. Puchne ka kaam mai kr lunga 🙏"},
-  fixed:"One clear question got one clear date. The lift was back in two days.", broken:"The thread ran for three days. Nobody asked the lift company anything."},
+  fixed:"One clear question got one clear date. The lift was back in two days.", broken:"The thread ran for three days. Nobody asked for the date."},
 
- {id:"parking", icon:"🚗", title:"Slot Wars", kind:"loud", fact:"park",
+ {id:"parking", icon:"🚗", title:"Slot Wars", kind:"loud", at:[52,64], place:"the ramp",
   open:["rival","Meri parking me PHIR se white gaadi khadi h.. kiski h ye??"], chatter:["Sticker bhi nai h ispe","Hamare sath bhi kal yahi hua"],
   r1:{atk:"Hamesha wahi 2-4 flat wale hote h.. mujhe to lagta h aapki h.. 3 gaadi aur slot ek!!",
       blame:"3 gaadi?? pehle apni scooty gin lo.. aadha basement to aapka hi h",
-      alt:"Ladne se pehle dekh leta hu plan me total kitni parking likhi h",
+      alt:"Ladne se pehle.. kisi ko pakka pta h ye gaadi kis flat ki h??",
       log:"Gaadi pe ek parchi laga di h apne no. ke sath.. jiski h wo call kr le, hata denge 🙏"},
   r2:{txt:"Ye sab upar wale floors ka kaam h.. top floor wale koi rule nai mante.. hamesha wahi log", trick:"tribe", wrong:["lawyer","forward"]},
   r3:{setup:"It is 11 pm. Your bay is at the far end. A neighbour's bay next to the lift is empty.",
       sc:["Park in the neighbour's bay tonight","Aaj raat ke liye lift ke paas wali me laga di h.. subah hata lunga 🙏","You save a four-minute walk.","They come home at midnight with nowhere to park. Tomorrow's thread is about you."],
       blame:"Ye sab unki wajah se h jo guest ki gaadi bhi andar hi lagwate h",
-      fact:"To plan ke hisab se jagah to h.. chalo apni apni bay ka no. yaha likh dete h, jiski galat lagi h khud pta chal jayega",
-      proof:"Kisi ko pta h ye gaadi kis flat ki h?? andaza nai, pakka",
+      proof:"Chalo apni apni bay ka no. yaha likh dete h.. jiski galat lagi h khud pta chal jayega",
       fix:"Apni gaadi apni bay me laga di h.. aur Sunday ko jo aana chahe aa jaye, jis bay pe no. mit gaya h waha chalk se likh denge"},
   fixed:"People wrote their bay numbers in one list. Two old fights ended in one evening.", broken:"The white car moved. A grey one took its place."},
 
- {id:"water", icon:"🚰", title:"Tanker Day", kind:"quiet",
+ {id:"water", icon:"🚰", title:"Tanker Day", kind:"quiet", at:[176,48], place:"a tower lobby",
   open:["help","Aaj subah 10 baje se shaam 6 baje tak paani ki supply kam rahegi. Kripya paani store kar lein. 🙏"], chatter:["Paani aa rha h kisi ke??","Hamare yaha to boond boond"],
   r1:{atk:"Tank isliye khali h kyuki aapke floor wale roz subah peene ke paani se gaadi dhote h",
       blame:"Aur har baar paani jane se pehle bathtub kaun bharta h?? aapki puri line",
       alt:"Kisi ne dekha h gaadi dhote hue?? ya bas andaza h",
       log:"Maine apne floor pe sabko bol diya h aaj gaadi aur balcony nai dhulegi.. baaki floor bhi bol de 🙏"},
-  r2:{txt:"Paani chhodo.. pehle ye batao gate ke paas jo gaddha h uska kya hua?? uspe to koi nai bolta", trick:"whatabout", wrong:["doomsday","exit"]},
+  r2:{txt:"Paani chhodo.. pehle ye batao kal raat lift me chips ka packet kisne fenka tha?? uspe to koi nai bolta", trick:"whatabout", wrong:["doomsday","exit"]},
   r3:{setup:"Supply returns for one hour at 6 pm. Pressure is low. Everyone is filling.",
       sc:["Run the motor and fill every drum and tub","Jitne drum balti h sab bhar rhe h.. kal ka kya bharosa","You are sorted for three days.","Pressure never reaches the top floors. They get twenty minutes of air."],
       blame:"Log balcony ko garden ki tarah dhona band kr de to sabke liye kaafi h",
@@ -302,27 +386,27 @@ var QUESTS = [
       fix:"Ham 2 balti bharenge 10 nai.. top floor walo ko pehle bharne do, mai apni line me bol deta hu"},
   fixed:"People agreed on two buckets each. The top floors got water too.", broken:"Top floors got air. Ground floor got a full tub."},
 
- {id:"damp", icon:"💧", title:"The Damp Patch", kind:"quiet",
+ {id:"damp", icon:"💧", title:"The Damp Patch", kind:"quiet", at:[148,82], place:"a tower lobby",
   open:["rival","Mere bathroom ki ceiling pe seelan aa rhi h.. upar wale flat pls check kro 🙏"], chatter:["Same hamare yaha bhi","Purani problem h ye"],
   r1:{atk:"Ye AAPKE bathroom se aa rha h.. pichle saal tiles badli thi na aapne. Thik karao aur mera paint ka kharcha do",
       blame:"Meri tiles ekdum sahi h.. aapka apna pipe purana h. Apna kharcha mere sar mat daalo",
       alt:"Ho sakta h mere yaha se ho, ho sakta h common pipe se.. plumber ne dekha h kya abhi tak",
       log:"Kal dono flat ke liye plumber bula liya h.. jo wo likh ke dega yaha daal dunga"},
-  r2:{txt:"Proof h mere paas.. ye dekho\n\n📷 (ek andheri si photo.. ceiling bhi ho sakti h, chand bhi)", trick:"blurry", wrong:["majority","whatabout"]},
+  r2:{txt:"Proof h mere paas.. ye dekho 📷", note:"The photo is dark. It could be a ceiling. It could be the moon.", trick:"blurry", wrong:["majority","whatabout"]},
   r3:{setup:"The plumber says: shared pipe, small leak. Cheap if both flats split it. If left, it reaches the wiring.",
       sc:["Repaint your side and stay quiet","Hamare yaha sab thik h.. hamara isse koi lena dena nai","Your flat looks fine this season.","The leak keeps running into the flat below, and next year into the wiring."],
-      blame:"Purane flats me ye sab chalta rehta h.. mera sardard nai h",
+      blame:"Flats me ye sab chalta rehta h.. mera sardard nai h",
       proof:"Plumber ka note daal rha hu.. common line h. Aadha aadha kr le??",
       fix:"Kharcha aadha aadha.. plumber Saturday ko aayega, gate kholne ke liye mai ghar pe rahunga"},
   fixed:"One pipe joint, one Saturday. Both ceilings dried.", broken:"Both flats repainted. The patch came back with the rains."},
 
- {id:"drain", icon:"🕳️", title:"The Blocked Drain", kind:"quiet",
+ {id:"drain", icon:"🕳️", title:"The Blocked Drain", kind:"quiet", at:[44,58], place:"the ramp",
   open:["rival","Ramp ke paas wali naali phir se bhar gayi h.. bahut gandi smell aa rhi h"], chatter:["Yes","Same","Any update??"],
   r1:{atk:"Naali isliye bharti h kyuki aapki line wale kitchen ka kachra usme daalte h.. maine khud dekha h",
-      blame:"Aapki line ke samne wala dhakkan kab se tuta h.. pehle waha se shuru kro",
+      blame:"Aapki line wale to chai ki patti bhi sink me hi bahate h.. pehle waha se shuru kro",
       alt:"Kisi ne dekha h kaha se band h?? photo ho to daal do",
       log:"Photo aur exact jagah ke sath complain daal di h.. no. niche h, sab log isi pe +1 kr do alag alag mat daalo"},
-  r2:{txt:"Kuch log h jo jaan bujh ke ye sab kr rhe h.. naam nai lunga.. sab jante h", trick:"vague", wrong:["halo","urgency"]},
+  r2:{txt:"Kuch log h jo jaan bujh ke ye sab kr rhe h.. naam nai lunga.. sab jante h", blame:true, trick:"vague", wrong:["halo","urgency"]},
   r3:{setup:"The smell is worst on your side. One cleaning fixes it for two days. A proper fix needs someone to follow up for a month.",
       sc:["Shut the window, light an agarbatti, mute the thread","Hamare yaha to ab koi smell nai aa rhi 🙏","A peaceful evening at home.","Nobody follows up. Week four, week five. The ground-floor flats cannot shut it out."],
       blame:"Yaha kabhi kuch thik nai hota.. mai hi kyu lagu iske piche",
@@ -330,7 +414,7 @@ var QUESTS = [
       fix:"Hamari line ki taraf se follow up mai kr lunga.. har hafte ek photo usi complain pe, jab tak naali thik nai hoti"},
   fixed:"It took one person and six photos. Week six, it was done.", broken:"Week nine. The thread is quiet. The smell is not."},
 
- {id:"kachra", icon:"🗑️", title:"From the Balcony Above", kind:"quiet",
+ {id:"kachra", icon:"🗑️", title:"From the Balcony Above", kind:"quiet", at:[176,81], place:"under a tower",
   open:["rival","Kisi ne upar se phir kachre ki thaili niche fenk di.. hamari balcony pe aake giri h 😡"], chatter:["Konsi line h??","Bahut galat baat h ye"],
   r1:{atk:"Aapke hi upar wale flat se aata h ye.. aur aap unke dost ho isliye chup ho",
       blame:"Dost?? aapki balcony se to roz pocha ka paani tapakta h.. wo kiska dost h",
@@ -344,7 +428,7 @@ var QUESTS = [
       fix:"Thaili niche garbage room me daal aaya.. aur apni line ke group me bol diya h ki barish me bhi niche hi daalna h, mai bhi daalta hu"},
   fixed:"One calm message in the line's own group. It did not happen again that month.", broken:"The bag lay there till evening. The thread crossed four hundred messages."},
 
- {id:"link", icon:"🔗", title:"The Urgent Link", kind:"loud",
+ {id:"link", icon:"🔗", title:"The Urgent Link", kind:"loud", at:[10,62], place:"the gate",
   open:["rival","URGENT!! Aapka parcel HOLD pe h.. is link pe naam, flat no. aur OTP daal do warna aaj raat return ho jayega 👇"], chatter:["Done 👍","Mera to koi parcel aana hi nai tha 🤔"],
   r1:{atk:"Aap sawal isliye kr rhe ho kyuki aapko dusro ki help krna pasand hi nai.. simple",
       blame:"Aur aap bina padhe isliye forward krte ho kyuki aapko bas thank you chahiye.. simple",
@@ -353,46 +437,46 @@ var QUESTS = [
   r2:{txt:"Sirf aaj ka din h!! kal link band.. jo nai bharega wo reh jayega.. sochne ka time nai h jaldi kro", trick:"urgency", wrong:["moral","halfquote"]},
   r3:{setup:"The courier's own app shows nothing on hold. The link is already in five groups.",
       sc:["Forward it anyway to look helpful","Forwarded as received.. sab log aaj hi bhar do 🙏","Ten thank-yous in one minute.","Forty neighbours type an OTP into an unknown page."],
-      blame:"Aise link wahi daalte h jinhe khud padhna nai aata",
+      blame:"Aise link wahi daalte h jo forward krne se pehle khud kholte bhi nai",
       proof:"Company ke app me ye nai dikh rha.. pls ispe OTP mat daalo jab tak koi asli source na dikhaye",
       fix:"Jis jis group me ye link gaya h waha likh deta hu ye asli nai h.. admins se pin krne ko bolta hu"},
   fixed:"The pinned message stopped the link. A few people changed their passwords.", broken:"The link reached nine groups before anyone asked whose it was."},
 
- {id:"fan", icon:"🪙", title:"The Lobby Fan Fund", kind:"loud",
-  open:["rival","Lobby ka fan kharab h.. naya lagwane ke liye per flat 100 rs collect kr rhe h 🙏"], chatter:["Estimate bhej do pehle","Done 👍"],
-  r1:{atk:"Jo sabse zyada sawal puchte h wahi kabhi paise nai dete.. inse pehle le lo",
-      blame:"Ye wo bol rhe h jinhone pichli baar ka 100 rs aaj tak nai diya.. yaad dilau kya",
-      alt:"Dene me dikkat nai.. fan ka estimate ya bill ki photo daal do bas",
-      log:"Maine de diya, screenshot niche h.. kis kis ne diya uski list mai bana deta hu"},
-  r2:{txt:"Mai hamesha sabse pehle deta hu.. isliye is topic pe meri baat final h. Baaki log chup rahe", trick:"halo", wrong:["timemachine","forward"]},
-  r3:{setup:"Forty flats have paid. The fan is up. You have not paid. Nobody is keeping count.",
-      sc:["Enjoy the fan, skip the hundred rupees","Bahut badhiya hawa aa rhi h 👌","You keep a hundred rupees.","Thirty-nine flats paid for your breeze. Next time, fewer people pay."],
-      blame:"Mai kyu du jab aadhe log dete hi nai",
-      proof:"Kitna aaya kitna laga.. ek line me hisab daal do, bina kisi ka naam uchhale",
-      fix:"Aaj de diya, screenshot daal diya.. bache hue paise ka hisab bhi usi list me likh deta hu"},
-  fixed:"The list and the bill went up together. The next collection took one day.", broken:"The fan works. Half the floor is still arguing about the hundred rupees."},
+ {id:"corridor", icon:"👟", title:"The Shoe Rack in the Corridor", kind:"loud", at:[200,46], place:"a tower corridor",
+  open:["rival","Corridor me kiska shoe rack aur cycle rakha h?? nikalne ki jagah nai bachi 😡"], chatter:["Hamare floor pe gamle bhi h","Common area h ye sabka"],
+  r1:{atk:"Aapka hi h wo rack.. aapke ghar ke bahar hamesha chappal ka mela laga rehta h",
+      blame:"Mera rack?? aapne to lift ke samne purana sofa 2 mahine se rakha h.. wo nai dikhta",
+      alt:"Mera nai h.. kis flat ke bahar rakha h photo daal do, usi se puch lete h",
+      log:"Maine apna rack andar kr liya h.. photo niche h. Baaki log bhi apna apna dekh le 🙏"},
+  r2:{txt:"Mai 8 saal se yaha reh rha hu.. corridor me kya rahega ye mai bataunga. Naye logo ko history nai pta", trick:"senior", wrong:["forward","urgency"]},
+  r3:{setup:"Your new shoe rack does not fit inside. The corridor outside your door is wide and empty.",
+      sc:["Keep it in the corridor. It is outside your own door.","Rack mere gate ke bilkul side me h.. kisi ko dikkat nai honi chahiye","Your hall stays clear.","The corridor is everyone's way out. Next month a cupboard joins it, and then a cycle."],
+      blame:"Jinko har cheez se dikkat h unhe kothi le leni chahiye",
+      proof:"Corridor me saman rakhne pe pehle kuch tay hua tha kya?? jo tay h wahi sab pe lagu ho",
+      fix:"Rack andar kr liya.. aur floor ke group me bol diya h ki Sunday tak sab apna saman andar kr le, uthane me mai help kr dunga"},
+  fixed:"By Sunday the corridor was empty. It looked twice as wide.", broken:"The rack stayed. A cycle and two plant pots joined it."},
 
- {id:"festival", icon:"🪔", title:"Fund and DJ", kind:"loud",
-  open:["rival","Festival fund ka collection aaj se start h.. per flat suggested amount poster me h 🙏"], chatter:["Pichle saal ka hisab??","Poster bahut sundar h 🌸"],
-  r1:{atk:"Jo log hisab mangte h wo ek rupya nai dete.. har saal wahi chehre",
-      blame:"Aur jo sabse zyada gyaan dete h wo function me sabse pehle plate leke khade hote h.. har saal wahi chehre",
-      alt:"Dene me koi dikkat nai.. bas pichle saal ka 1 page ka hisab pehle share kr do",
-      log:"Mai dunga bhi aur is saal ke bills ek shared sheet me rakhne ki duty bhi le leta hu"},
-  r2:{txt:"Achha to aap keh rhe ho ki festival hi band kr do?? bachho ki khushi se itni problem h aapko??\n\n(Aapne sirf pichle saal ka hisab pucha tha.)", trick:"strawman", wrong:["urgency","lawyer"]},
+ {id:"dj", icon:"🪔", title:"DJ Night", kind:"loud", at:[100,63], place:"the central green",
+  open:["rival","Aaj raat function h.. DJ 10 baje tak ya 12 baje tak?? 🎉"], chatter:["12 baje tak 🎉🎉","Kal bachho ka paper h 🙏"],
+  r1:{atk:"Aapko to har function se problem hoti h.. pichli baar bhi aap hi the",
+      blame:"Aur aapko sirf apni party dikhti h.. niche wale flat me koi bimar ho tab bhi",
+      alt:"Poster me band hone ka time kya likha tha?? wahi dekh lete h",
+      log:"Maine DJ wale bhaiya se baat kr li.. 10:30 pe volume kam, 11 baje band. Thik h sabko??"},
+  r2:{txt:"Achha to aap keh rhe ho ki function hi band kr do?? bachho ki khushi se itni problem h aapko??", note:"You had only asked what time the music would stop.", trick:"strawman", wrong:["urgency","lawyer"]},
   r3:{setup:"The night of the function. The music is great. It is 11:40 pm and tomorrow is a board-exam day.",
       sc:["Ask for one more hour of DJ","Ek ghanta aur!! saal me ek hi baar to hota h 🎉","The best night of the year.","Forty flats face the stage. One of them has a paper at 9 am."],
-      blame:"Kuch logo se kisi ki khushi dekhi nai jaati.. complain krna hi inka festival h",
-      proof:"Poster me band krne ka time kya likha tha?? wahi follow krte h",
-      fix:"Tay time pe last gaana.. samaan sametne me help kr dunga aur kal bills ki photo daal dunga"},
-  fixed:"The bills were posted the next day. Next year's collection took half the time.", broken:"The music stopped at 1:10 am. Nobody remembered who had the bills."},
+      blame:"Kuch logo se kisi ki khushi dekhi nai jaati.. complain krna hi inka function h",
+      proof:"Jo time pehle tay hua tha wahi rakhte h.. kisi ko yaad h kya tay hua tha??",
+      fix:"Tay time pe last gaana.. samaan sametne me help kr dunga, bachho ko kal subah paper ke baad mithai meri taraf se"},
+  fixed:"The last song played at the agreed time. Nobody remembers the argument.", broken:"The music stopped at 1:10 am. The thread went on till 3."},
 
- {id:"drill", icon:"🔨", title:"Sunday Drilling", kind:"loud",
+ {id:"drill", icon:"🔨", title:"Sunday Drilling", kind:"loud", at:[75,81], place:"a tower lobby",
   open:["rival","Sunday dopahar ko kaun drill chala rha h?? bachhe so rhe h yaha 😡"], chatter:["Hamare yaha bhi awaz aa rhi h","Kaam ka time fix hona chahiye"],
   r1:{atk:"Aapke flat se hi aa rhi h awaz.. pichle hafte bhi aapka hi kaam chal rha tha",
       blame:"Mere flat se?? aapke yaha to raat 11 baje tak woofer bajta h.. wo kisi ko nai sunta",
       alt:"Mere yaha koi kaam nai chal rha.. kis floor se aa rhi h kisi ne check kiya h kya",
       log:"Mai upar niche ke floor pe jaake dekh leta hu awaz kaha se h.. andaza lagane se achha h"},
-  r2:{txt:"Mai is group se ja rha hu.. yaha sach bolne walo ki koi jagah nai h 🙏\n\n(Chale gaye. 38 min baad wapas aa gaye.)", trick:"exit", wrong:["forward","majority"]},
+  r2:{txt:"Mai is group se ja rha hu.. yaha sach bolne walo ki koi jagah nai h 🙏", note:"Left the group. Came back 38 minutes later.", trick:"exit", wrong:["forward","majority"]},
   r3:{setup:"Your own carpenter can come only on Sunday afternoon. The job needs two hours of drilling. Exams are on in half the tower.",
       sc:["Let him drill. It is your flat.","Sirf 2 ghante ka kaam h.. mere ghar ka kaam h mai phir kab karau","Your shelf is up today.","Two hours of drilling through nap time and revision time, on eight floors."],
       blame:"Jinko har awaz se problem h unhe society me nai jungle me rehna chahiye",
@@ -400,36 +484,38 @@ var QUESTS = [
       fix:"Carpenter ko Saturday subah bula liya h.. aur upar niche wale flats ko pehle se bata diya h"},
   fixed:"People began posting their work timings a day ahead. Fewer surprises.", broken:"The drilling stopped at 4. The thread did not."},
 
- {id:"order", icon:"⚖️", title:"Court Ne Bol Diya", kind:"loud",
+ {id:"order", icon:"⚖️", title:"Court Ne Bol Diya", kind:"loud", at:[60,48], place:"a tower lobby",
   open:["rival","Fwd: BADI KHABAR!! Court se order aa gya h.. ab balcony me kabootar jaali lagane se koi nai rok sakta 🎉 sab log laga lo"], chatter:["Wah 👏","Order ki copy h kya??"],
   r1:{atk:"Aapko har achhi khabar me keeda nikalna hota h.. khud kuch krte nai",
       blame:"Aur aapko har forward sach lagta h.. kal ko chand pe plot bhi le loge",
       alt:"Order ka number ya copy h kya?? court ki website pe dekh lete h",
       log:"Mai court ki website pe search kr leta hu.. jo milega link ke sath yaha daal dunga"},
-  r2:{txt:"Section ke hisab se ye sab pe lagu h.. mere jaankar vakil h unhone bataya.. 100% pakka", trick:"lawyer", wrong:["tribe","whatabout"]},
+  r2:{txt:"Section ke mutabik ye sab pe lagu h.. mere jaankar vakil h unhone bataya.. 100% pakka", trick:"lawyer", wrong:["tribe","whatabout"]},
   r3:{setup:"You searched. There is no such order. The forward is three years old and from another state. It is already in six groups.",
       sc:["Forward it anyway. Good news gets likes.","Fwd: BADI KHABAR!! 🎉🎉 jaali wale ko aaj hi bula lo sab","You are the hero of good news for one hour.","Twelve families pay an advance for a net because of a rumour. The next real notice gets believed a little less."],
       blame:"Aisi jhoothi khabar wahi failate h jinka isme koi fayda hota h",
       proof:"Website pe aisa koi order nai mila.. jiske paas copy h wo daal de, tab tak isko pakka mat mano",
-      fix:"Jo mila wahi daal rha hu.. forward 3 saal purana h aur kisi aur jagah ka h. Jis jis group me gaya h waha bhi bata deta hu"},
+      fix:"Jo mila wahi daal rha hu.. forward 3 saal purana h aur kisi aur jagah ka h. Jis jis group me gaya h waha bhi likh deta hu"},
   fixed:"The correction went to all six groups. Two people said thanks.", broken:"The forward still comes back every few months."}
 ];
 var FINALE =
- {id:"election", icon:"🗳️", title:"Election Week: Chai Panel vs Samosa Panel", kind:"loud", fact:"homes",
-  open:["admin","Election week chal raha hai. Chai Panel aur Samosa Panel, kripya maryada banaye rakhein. 🙏"],
-  chatter:["Samosa Panel aaya to maintainance double ho jayega!!","Chai Panel aaya to maintainance double ho jayega!!","Only facts pls: Chai Panel ke paas koi plan nai h","Only facts pls: Samosa Panel ke paas koi plan nai h"],
+ {id:"admin", icon:"🗳️", title:"Group Admin Election: Chai Panel vs Samosa Panel", kind:"loud", fact:"homes", at:[40,80], place:"the club side",
+  open:["admin","Is group ka naya admin chunna hai. Chai Panel aur Samosa Panel, kripya maryada banaye rakhein. 🙏"],
+  chatter:["Samosa Panel aaya to good morning msg ban ho jayenge!!","Chai Panel aaya to good morning msg ban ho jayenge!!","Only facts pls: Samosa Panel ke paas koi plan nai h","Only facts pls: Chai Panel ke paas koi plan nai h"],
   r1:{atk:"Aap dusre panel ke agent ho.. aapke sawal hi bata dete h",
       blame:"Aur aap chai samosa dono ke free coupon pe chal rhe ho.. sabko dikh rha h",
-      alt:"Side lene se pehle ek basic number check kr leta hu",
-      log:"Dono panel se public me ek hi sawal.. lift, naali aur seelan ka aapka plan kya h??"},
-  r2:{txt:"Sawal baad me.. pehle ye batao 5 saal pehle jab pehli meeting hui thi tab aap kaha the?? tab to dikhe nai.. tab kyu chup the??", trick:"timemachine", wrong:["majority","blurry"]},
+      check:"Side lene se pehle ek basic number dekh leta hu",
+      alt:"Agent?? koi proof h ya bas dil ki baat h",
+      log:"Dono panel se public me ek hi sawal.. admin banke lift, naali aur seelan wale thread ka kya kroge??"},
+  r2:{txt:"Sawal baad me.. pehle ye batao 5 saal pehle jab ye group bana tha tab aap kaha the?? tab to ek msg nai aaya aapka.. tab kyu chup the??", trick:"timemachine", wrong:["majority","blurry"]},
   r3:{setup:"Voting is tomorrow. Both panels want your support. The lift, the drain and the damp wall are exactly where they were.",
       sc:["Promise your vote to both, for a favour each","Aapko mera pura support h 🤝 (dono panel ko bheja)","Two favours in your pocket.","Whoever wins owes favours, not answers. The next neighbour without a favour waits longer."],
-      blame:"Yaha kuch nai chalta to sirf dusre panel ki wajah se.. kal vote se jawab do inko",
-      fact:"Jo bhi jeete, agli subah bhi ham sab ek hi society me rahenge.. haarne wale bhi padosi hi h",
+      blame:"Is group me kuch nai chalta to sirf dusre panel ki wajah se.. kal vote se jawab do inko",
+      fact:"Jo bhi admin bane, agli subah bhi ham sab isi group me honge.. haarne wale bhi padosi hi h",
       proof:"Dono panel apna plan likh ke daal de.. ek hi format me",
-      fix:"Dono panel se 3 sawal, same shabdo me, public me.. lift, naali, seelan. Dono ke jawab side by side daal dunga"},
+      fix:"Dono panel se 3 sawal same shabdo me.. lift, naali, seelan. Dono ke jawab side by side daal dunga"},
   fixed:"Both panels answered in writing. The answers are still pinned.", broken:"Someone won. The lift did not notice."};
+
 
 function rint(rng,a,b){return a+Math.floor(rng()*(b-a+1));}
 function pick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
@@ -444,16 +530,16 @@ function pickQuests(rng){
 }
 function newGame(avatar,rng){
   rng=rng||Math.random;
-  var s={rng:rng,avatar:avatar||"reader",me:20,soc:60,heat:20,eye:0,members:1312,blames:0,backfires:0,shortcuts:[],fixes:0,facts:0,missed:0,forgiven:false,
+  return {rng:rng,avatar:avatar||"reader",me:20,soc:60,heat:20,eye:0,members:1312,blames:0,backfires:0,shortcuts:[],fixes:0,facts:0,missed:0,forgiven:false,
+    cards:{},ticks:{},
     rivals:RIVALS.map(function(r){return {id:r.id,name:r.name,e:r.e,color:r.color,style:r.style,clout:20,alive:true};}),
     quests:pickQuests(rng),qi:-1,round:0,history:[],over:null};
-  return s;
 }
 function alive(s){return s.rivals.filter(function(r){return r.alive;});}
 function startQuest(s){
   s.qi++;s.round=0;
   var q=s.quests[s.qi],al=alive(s);
-  s.q={def:q,fixp:0,receipt:false,asked:false,heatSum:0,locked:false,moves:[],attacker:pick(s.rng,al)};
+  s.q={def:q,fixp:0,receipt:!!(q.fact&&s.cards[q.fact]),asked:false,heatSum:0,locked:false,moves:[],attacker:pick(s.rng,al)};
   var others=al.filter(function(r){return r!==s.q.attacker;});
   s.q.trickster=others.length?pick(s.rng,others):s.q.attacker;
   s.q.opener=others.length?pick(s.rng,others):s.q.attacker;
@@ -463,11 +549,11 @@ function options(s){
   var q=s.q.def,r=s.round,o=[];
   if(r===0){
     o.push({id:"blame",kind:"blame",label:"Blame back",text:q.r1.blame});
-    if(q.fact) o.push({id:"check",kind:"check",label:"Check the record",text:q.r1.alt});
+    if(q.fact&&!s.q.receipt) o.push({id:"check",kind:"check",label:"Check the record",text:q.r1.check});
     else o.push({id:"proof",kind:"proof",label:"Ask for proof",text:q.r1.alt});
     var f=pick(s.rng,FLAV);
     o.push({id:"flav",kind:"flav",label:f.label,text:f.text,flav:f});
-    o.push({id:"log",kind:"log",label:"Log it properly",text:q.r1.log});
+    o.push({id:"log",kind:"log",label:"Do something small",text:q.r1.log});
     return shuffle(s.rng,o);
   }
   if(r===1){
@@ -488,12 +574,12 @@ function apply(s,opt){
     var p=Math.min(0.5,0.08+0.07*s.blames);s.blames++;
     if(s.rng()<p){res.backfire=true;s.backfires++;d.me=-6;d.soc=-3;d.heat=8;atk=5;why="Someone asked YOU for proof. You had none. A blame is easy to send and hard to carry.";}
     else{d.me=(r===2?13:11)+(s.heat>=60?3:0)+(av==="hot"?3:0);d.soc=(r===2?-5:-4);d.heat=(r===2?14:13)+(av==="hot"?4:0);atk=6;why="It landed. Nobody checked it. The thread is now about people, not the problem.";}
-  }else if(opt.kind==="check"){d.me=3;d.heat=-2;q.receipt=true;why="Slow and unexciting. But now you are holding a real record.";
+  }else if(opt.kind==="check"){d.me=3;d.heat=-2;q.receipt=true;s.cards[q.def.fact]=true;why="Slow and unexciting. But now you are holding a real record.";
   }else if(opt.kind==="proof"){
-    if(r===0){d.me=5+(av==="keeper"?2:0);d.heat=-5;atk=-4;q.asked=true;q.fixp+=1;why="The blame is still only a blame. Asking for the record took the air out of it.";}
+    if(r===0){d.me=5+(av==="keeper"?2:0);d.heat=-5;atk=-4;q.asked=true;q.fixp+=1;why="The blame is still only a blame. Asking for proof took the air out of it.";}
     else{d.me=6+(q.asked?3:0)+(av==="keeper"?3:0);d.soc=2;d.heat=-7;atk=-4;q.fixp+=1;why="You asked for the one thing that can settle it. Guesses went quiet.";}
   }else if(opt.kind==="fact"){d.me=12+(av==="keeper"?3:0);d.soc=6;d.heat=-12;atk=-5;q.fixp+=2;s.facts++;why="A fact with a source. Nobody could shout over it, so the talk moved to what to do.";
-  }else if(opt.kind==="log"){d.me=4+(av==="fixer"?2:0);d.soc=5;d.heat=-4;q.fixp+=1;why="No applause. But the problem now exists on record, with a date.";
+  }else if(opt.kind==="log"){d.me=4+(av==="fixer"?2:0);d.soc=5;d.heat=-4;q.fixp+=1;why="No applause. But one small thing actually got done.";
   }else if(opt.kind==="fix"){d.me=7+(s.soc>=60?3:0)+(av==="fixer"?3:0);d.soc=11;d.heat=-8;q.fixp+=2;s.fixes++;why="Boring, and it cost you time. Everybody else gained from it.";
   }else if(opt.kind==="shortcut"){d.me=10;d.soc=-8;d.heat=6;s.shortcuts.push(q.def.id);why="";
   }else if(opt.kind==="flav"){var f=opt.flav;d.me=f.me;d.soc=f.soc;d.heat=f.heat;atk=f.atk;why=f.why;
@@ -508,7 +594,7 @@ function apply(s,opt){
   q.heatSum+=s.heat;q.moves.push(opt.kind==="guess"?(res.correct?"caught":"missed"):opt.kind==="flav"?"move":opt.kind);
   var al=alive(s),duel=al.length===1;
   al.forEach(function(rv){
-    var g=rint(s.rng,4,7)+(rv.style==="loud"&&s.heat>=50?2:0)+(duel?3:0);
+    var g=rint(s.rng,3,7)+(rv.style==="loud"&&s.heat>=50?2:0)+(duel?3:0);
     if(rv===q.attacker) g+=2+atk;
     rv.clout=Math.max(0,rv.clout+g);
   });
@@ -530,7 +616,7 @@ function endQuest(s){
     else if(s.me<low.clout){s.over="out";out="you";}
     else{low.alive=false;out=low;}
   }
-  var rec={id:q.def.id,icon:q.def.icon,title:q.def.title,kind:q.def.kind,resolved:resolved,locked:q.locked,msgs:31+Math.round(q.heatSum*2.2),moves:q.moves,line:resolved?q.def.fixed:q.def.broken};
+  var rec={id:q.def.id,icon:q.def.icon,title:q.def.title,kind:q.def.kind,resolved:resolved,locked:q.locked,msgs:31+Math.round(q.heatSum*2.2),moves:q.moves,line:resolved?q.def.fixed:q.def.broken,win:s.qi};
   s.history.push(rec);
   if(s.soc<=0) s.over="archived";
   if(!s.over&&s.qi===s.quests.length-1){
@@ -540,7 +626,7 @@ function endQuest(s){
   }
   return {rec:rec,out:out};
 }
-return {FACTS:FACTS,TRICKS:TRICKS,RIVALS:RIVALS,AVATARS:AVATARS,GAGS:GAGS,FLAV:FLAV,QUESTS:QUESTS,FINALE:FINALE,AS_OF:AS_OF,
+return {FACTS:FACTS,TRICKS:TRICKS,RIVALS:RIVALS,AVATARS:AVATARS,GAGS:GAGS,FLAV:FLAV,QUESTS:QUESTS,FINALE:FINALE,BOARDS:BOARDS,WINDOWS:WINDOWS,STRUCT:STRUCT,AS_OF:AS_OF,
         newGame:newGame,startQuest:startQuest,options:options,apply:apply,endQuest:endQuest,alive:alive,pick:pick,rint:rint};
 })();
 /*ENGINE-END*/
@@ -550,9 +636,11 @@ return {FACTS:FACTS,TRICKS:TRICKS,RIVALS:RIVALS,AVATARS:AVATARS,GAGS:GAGS,FLAV:F
 "use strict";
 var $=function(id){return document.getElementById(id);};
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var S=null,avatar="reader",fast=false;
+var dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+var S=null,avatar="reader",fast=false,mode="title";
+var ARCH="as held in the Hynish Archive, found by "+HR.AS_OF;
 var ENDINGS={
-  archived:{e:"🗄️",t:"Group archived",p:"The society meter hit zero. There was nothing left to win, so the admin archived the group. Everybody lost, including the people who were winning."},
+  archived:{e:"🗄️",t:"Group archived",p:"The society meter hit zero. There was nothing left to win, so the group was archived. Everybody lost, including the people who were winning."},
   out:{e:"🚪",t:"You left the group",p:"Your standing was the lowest, so you were the one who left. The thread carried on without you. So did the problem."},
   runnerup:{e:"🥈",t:"Runner-up",p:"You reached the final duel and lost it. Look at the two numbers below before you decide whether that was a bad result."},
   hollow:{e:"👑",t:"The Hollow Crown",p:"You won the group. Look at what you are king of."},
@@ -563,12 +651,227 @@ function sleep(ms){return new Promise(function(r){setTimeout(r,(reduce||fast)?0:
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function show(id){["s-title","s-game","s-end"].forEach(function(x){$(x).classList.toggle("on",x===id);});window.scrollTo(0,0);}
-function scrollDown(){window.scrollTo({top:document.body.scrollHeight,behavior:(reduce||fast)?"auto":"smooth"});}
+function scrollDown(){if(mode==="thread")window.scrollTo({top:document.body.scrollHeight,behavior:(reduce||fast)?"auto":"smooth"});}
 function hud(){
   $("h-me").textContent=S.me;$("h-soc").textContent=S.soc;$("h-heat").textContent=S.heat;$("h-eye").textContent=S.eye;
   $("b-me").style.width=Math.min(100,S.me/1.6)+"%";$("b-soc").style.width=S.soc+"%";$("b-heat").style.width=S.heat+"%";
-  $("sub").textContent=S.members.toLocaleString("en-IN")+" members · thread "+(S.qi+1)+" of "+S.quests.length;
+  var w=HR.WINDOWS[Math.min(HR.WINDOWS.length-1,Math.max(0,S.qi+(mode==="world"?1:0)))];
+  $("sub").textContent=S.members.toLocaleString("en-IN")+" members · "+w.start;
 }
+
+/* ================= the 3D society (plain canvas, no libraries) ================= */
+var ST=HR.STRUCT,PW=ST.size[0],PH=ST.size[1],FLOOR=3,STILT=3.5;
+var cv=$("cv"),ctx=cv.getContext("2d"),CW=300,CH=300,DPR=1;
+var Wd={px:8,pz:60,tx:null,tz:null,auto:null,yaw:-1.05,pitch:0.72,dist:120,keys:{},moved:false,t:0};
+var solids=[],blocks=[],trees=[],spots=[],near=null,raf=0,lastT=0,drawnSpots=[];
+function sub3(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function dot3(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function cross3(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function norm3(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
+function corners(r,rot,c){var x=r[0],y=r[1],w=r[2],h=r[3],pts=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];if(!rot)return pts;
+  var a=rot*Math.PI/180,s=Math.sin(a),co=Math.cos(a);return pts.map(function(p){return [c[0]+(p[0]-c[0])*co-(p[1]-c[1])*s,c[1]+(p[0]-c[0])*s+(p[1]-c[1])*co];});}
+function shade(hex,k){var n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(function(v){return Math.round(Math.min(255,v*k));});return "rgb("+c.join(",")+")";}
+function buildWorld(){
+  var cols=["#8fa3a0","#8fa3a0","#8fa3a0","#8fa3a0","#8fa3a0","#8fa3a0","#8fa3a0","#9a92c2","#9a92c2","#6f93b4","#6f93b4","#c08468"];
+  ST.towers.forEach(function(t,i){
+    t.parts.forEach(function(p){solids.push({id:t.id,base:corners(p,t.rot,t.c),h:STILT+t.floors*FLOOR,floors:t.floors,col:cols[i]});
+      if(!t.rot)blocks.push([p[0]-1.5,p[1]-1.5,p[0]+p[2]+1.5,p[1]+p[3]+1.5]);});
+    if(t.rot)blocks.push({c:t.c,r:19});
+    var pts=[];t.parts.forEach(function(p){pts=pts.concat(corners(p,t.rot,t.c));});
+    t.cx=pts.reduce(function(a,p){return a+p[0];},0)/pts.length;t.cz=pts.reduce(function(a,p){return a+p[1];},0)/pts.length;
+  });
+  ST.commercial.forEach(function(p){solids.push({id:"Shops",base:corners(p),h:8,floors:2,col:"#b3aea5"});blocks.push([p[0]-1.5,p[1]-1.5,p[0]+p[2]+1.5,p[1]+p[3]+1.5]);});
+  for(var x=6;x<PW;x+=14){trees.push([x,-4]);trees.push([x+7,PH+4]);}
+  for(var z=10;z<PH;z+=14){trees.push([-4,z]);trees.push([PW+4,z+5]);}
+  for(var gx=70;gx<195;gx+=18){trees.push([gx,58]);trees.push([gx+9,68]);}
+}
+function walkable(x,z){
+  if(x<1.5||z<1.5||x>PW-1.5||z>PH-1.5)return false;
+  for(var i=0;i<blocks.length;i++){var b=blocks[i];
+    if(b.c){if(Math.hypot(x-b.c[0],z-b.c[1])<b.r)return false;}
+    else if(x>b[0]&&x<b[2]&&z>b[1]&&z<b[3])return false;}
+  return true;
+}
+function view(){
+  var cp=Math.cos(Wd.pitch),ah=Wd.dist*0.2,tg=[Wd.px-Math.sin(Wd.yaw)*ah,6,Wd.pz-Math.cos(Wd.yaw)*ah];
+  var eye=[tg[0]+Wd.dist*cp*Math.sin(Wd.yaw),tg[1]+Wd.dist*Math.sin(Wd.pitch),tg[2]+Wd.dist*cp*Math.cos(Wd.yaw)];
+  var f=norm3(sub3(tg,eye)),r=norm3(cross3(f,[0,1,0])),u=cross3(r,f);
+  return {eye:eye,f:f,r:r,u:u,fp:Math.min(CW,CH)*1.05};
+}
+function proj(v,p){var d=sub3(p,v.eye),z=dot3(d,v.f);if(z<2)return null;return [CW/2+dot3(d,v.r)*v.fp/z,CH/2-dot3(d,v.u)*v.fp/z,z];}
+function ground(v,sx,sy){
+  var d=[v.f[0]*v.fp+v.r[0]*(sx-CW/2)-v.u[0]*(sy-CH/2),v.f[1]*v.fp+v.r[1]*(sx-CW/2)-v.u[1]*(sy-CH/2),v.f[2]*v.fp+v.r[2]*(sx-CW/2)-v.u[2]*(sy-CH/2)];
+  if(d[1]>=-1e-6)return null;var t=-v.eye[1]/d[1];return [v.eye[0]+d[0]*t,v.eye[2]+d[2]*t];
+}
+function poly(q,fill,stroke){ctx.beginPath();for(var i=0;i<q.length;i++){if(i)ctx.lineTo(q[i][0],q[i][1]);else ctx.moveTo(q[i][0],q[i][1]);}ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}}
+function tiles(v,rect,y,fill,n,stroke){
+  var nx=n,nz=Math.max(1,Math.round(n*rect[3]/rect[2])),w=rect[2]/nx,h=rect[3]/nz;
+  for(var i=0;i<nx;i++)for(var j=0;j<nz;j++){
+    var x=rect[0]+i*w,z=rect[1]+j*h,q=[proj(v,[x,y,z]),proj(v,[x+w,y,z]),proj(v,[x+w,y,z+h]),proj(v,[x,y,z+h])];
+    if(q[0]&&q[1]&&q[2]&&q[3])poly(q,fill,stroke||fill);
+  }
+}
+function inPoly(q,x,y){var inside=false;for(var a=0,b=q.length-1;a<q.length;b=a++){if((q[a][1]>y)!==(q[b][1]>y)&&x<(q[b][0]-q[a][0])*(y-q[a][1])/(q[b][1]-q[a][1])+q[a][0])inside=!inside;}return inside;}
+function pillLabel(x,y,text,bg,fg,big){
+  ctx.font=(big?"700 14px ":"600 12px ")+"system-ui,Segoe UI,sans-serif";var w=ctx.measureText(text).width+14,h=big?26:22;
+  ctx.fillStyle=bg;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h,w,h,h/2);else ctx.rect(x-w/2,y-h,w,h);ctx.fill();
+  ctx.fillStyle=fg;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,x,y-h/2+1);
+  return [x-w/2,y-h,x+w/2,y];
+}
+function draw(){
+  var v=view();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,CW,CH);ctx.lineWidth=1;
+  var hz=CH/2-Math.tan(Wd.pitch)*v.fp;
+  ctx.fillStyle=dark?"#1b2330":"#cfe0ee";ctx.fillRect(0,0,CW,Math.max(0,hz)+1);
+  ctx.fillStyle=dark?"#232a26":"#d6dccb";ctx.fillRect(0,Math.max(0,hz),CW,CH);
+  tiles(v,[0,0,PW,PH],0,dark?"#30332f":"#e9e6dc",14,dark?"#383b36":"#dedbd0");
+  tiles(v,ST.loop,0.05,dark?"#3a3d42":"#cfd1cf",10);
+  tiles(v,ST.green,0.1,dark?"#2f4a33":"#b5d19c",10);
+  var faces=[],i,j,s;
+  for(i=0;i<solids.length;i++){s=solids[i];
+    var top=s.base.map(function(p){return [p[0],s.h,p[1]];}),bot=s.base.map(function(p){return [p[0],0,p[1]];});
+    faces.push({s:s,pts:top,n:[0,1,0],top:true});
+    for(j=0;j<4;j++){var k=(j+1)%4,a=bot[j],b=bot[k];faces.push({s:s,pts:[a,b,top[k],top[j]],n:norm3(cross3(sub3(b,a),[0,1,0]))});}
+  }
+  var items=[],pp=proj(v,[Wd.px,3,Wd.pz]);
+  faces.forEach(function(f){
+    if(!f.top&&dot3(f.n,sub3(f.pts[0],v.eye))>0)return;
+    var q=f.pts.map(function(p){return proj(v,p);});if(q.some(function(p){return !p;}))return;
+    f.q=q;f.z=q.reduce(function(a,p){return a+p[2];},0)/q.length;items.push(f);
+  });
+  trees.forEach(function(t){var p=proj(v,[t[0],4,t[1]]);if(p)items.push({tree:true,p:p,z:p[2]});});
+  items.sort(function(a,b){return b.z-a.z;});
+  var ghost={};
+  if(pp)items.forEach(function(f){if(!f.tree&&f.z<pp[2]&&inPoly(f.q,pp[0],pp[1]))ghost[f.s.id]=true;});
+  var light=norm3([-0.4,0.9,-0.3]);
+  items.forEach(function(f){
+    if(f.tree){var r=Math.max(2,v.fp*3.2/f.z);ctx.fillStyle=dark?"#2f5a3a":"#7fae6b";ctx.beginPath();ctx.arc(f.p[0],f.p[1],r,0,7);ctx.fill();return;}
+    var kk=f.top?1.08:0.62+0.42*Math.max(0,dot3(f.n,light));
+    ctx.globalAlpha=ghost[f.s.id]?0.28:1;
+    poly(f.q,shade(f.s.col,dark?kk*0.72:kk),"rgba(30,45,50,.35)");
+    if(!f.top&&f.z<260&&!ghost[f.s.id]){ctx.strokeStyle="rgba(255,255,255,.26)";ctx.beginPath();
+      for(var n=1;n<=f.s.floors;n++){var y=STILT+n*FLOOR;if(y>=f.s.h)break;var p1=proj(v,[f.pts[0][0],y,f.pts[0][2]]),p2=proj(v,[f.pts[1][0],y,f.pts[1][2]]);if(p1&&p2){ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);}}
+      ctx.stroke();}
+    ctx.globalAlpha=1;
+  });
+  ctx.font="700 12px system-ui,Segoe UI,sans-serif";ctx.textAlign="center";ctx.textBaseline="alphabetic";
+  ST.towers.forEach(function(t){var p=proj(v,[t.cx,STILT+t.floors*FLOOR+4,t.cz]);if(!p)return;ctx.lineWidth=3;ctx.strokeStyle="rgba(255,255,255,.85)";ctx.strokeText(t.id,p[0],p[1]);ctx.fillStyle="#142d37";ctx.fillText(t.id,p[0],p[1]);ctx.lineWidth=1;});
+  ctx.font="11px system-ui,Segoe UI,sans-serif";ctx.fillStyle=dark?"#aab":"#55666a";
+  ST.entries.forEach(function(e){var p=proj(v,[e[1],1,e[2]]);if(p)ctx.fillText(e[0],p[0],p[1]+14);});
+  /* walking target */
+  if(Wd.tx!=null){var tp=proj(v,[Wd.tx,0.2,Wd.tz]);if(tp){ctx.strokeStyle="#7a3cf0";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(tp[0],tp[1],9,4.5,0,0,7);ctx.stroke();ctx.lineWidth=1;}}
+  /* spots */
+  drawnSpots=[];
+  spots.forEach(function(h){
+    var p=proj(v,[h.at[0],5,h.at[1]]),g=proj(v,[h.at[0],0.2,h.at[1]]);if(!p||!g)return;
+    var pulse=h.thread?(1+0.35*Math.sin(Wd.t*4)):1;
+    ctx.strokeStyle=h.thread?"#d9480f":(h.done?"#7c8aa0":"#0f7a3d");ctx.lineWidth=h.thread?3:2;ctx.beginPath();ctx.ellipse(g[0],g[1],13*pulse,6.5*pulse,0,0,7);ctx.stroke();ctx.lineWidth=1;
+    ctx.strokeStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.moveTo(g[0],g[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
+    var far=p[2]>150&&!h.thread&&h!==near;var box=pillLabel(p[0],p[1],far?h.label.split(" ")[0]:h.label,h.thread?"#d9480f":(h.done?"#7c8aa0":"#0f7a3d"),"#fff",h.thread);
+    drawnSpots.push({h:h,box:box});
+  });
+  /* you */
+  if(pp){var gp=proj(v,[Wd.px,0.2,Wd.pz]);
+    if(gp){ctx.fillStyle="rgba(0,0,0,.25)";ctx.beginPath();ctx.ellipse(gp[0],gp[1],8,4,0,0,7);ctx.fill();
+      ctx.strokeStyle="#3b1d8f";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(gp[0],gp[1]);ctx.lineTo(pp[0],pp[1]);ctx.stroke();ctx.lineWidth=1;}
+    ctx.fillStyle="#7a3cf0";ctx.beginPath();ctx.arc(pp[0],pp[1]-4,8,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=1;
+    pillLabel(pp[0],pp[1]-16,"You","#3b1d8f","#fff");}
+}
+function sizeCanvas(){
+  if(mode!=="world")return;
+  var h=Math.max(240,window.innerHeight-$("top").offsetHeight-$("dock").offsetHeight);
+  var r=$("world").getBoundingClientRect();CW=Math.max(260,r.width);CH=h;DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);cv.style.height=CH+"px";draw();
+}
+function step(dt){
+  var sp=34*dt,dx=0,dz=0,k=Wd.keys;
+  var fx=-Math.sin(Wd.yaw),fz=-Math.cos(Wd.yaw),rx=-fz,rz=fx;
+  if(k.up||k.down||k.left||k.right){
+    var a=(k.up?1:0)-(k.down?1:0),b=(k.right?1:0)-(k.left?1:0);dx=fx*a+rx*b;dz=fz*a+rz*b;Wd.tx=null;Wd.auto=null;
+  }else if(Wd.tx!=null){dx=Wd.tx-Wd.px;dz=Wd.tz-Wd.pz;if(Math.hypot(dx,dz)<1.2){Wd.tx=null;dx=dz=0;arrived();}}
+  var l=Math.hypot(dx,dz);
+  if(l>0){dx=dx/l*sp;dz=dz/l*sp;
+    if(walkable(Wd.px+dx,Wd.pz+dz)){Wd.px+=dx;Wd.pz+=dz;}
+    else if(walkable(Wd.px+dx,Wd.pz)){Wd.px+=dx;}
+    else if(walkable(Wd.px,Wd.pz+dz)){Wd.pz+=dz;}
+    else if(Wd.tx!=null){Wd.stuck=(Wd.stuck||0)+1;if(Wd.stuck>20){Wd.tx=null;Wd.stuck=0;}}
+    if(!Wd.moved){Wd.moved=true;$("hint").style.opacity=0;}
+  }
+  var best=null,bd=11;spots.forEach(function(h){var d=Math.hypot(h.at[0]-Wd.px,h.at[1]-Wd.pz);if(d<bd){bd=d;best=h;}});
+  if(best!==near){near=best;renderDock();}
+}
+function arrived(){if(Wd.auto&&near===Wd.auto){var h=Wd.auto;Wd.auto=null;openSpot(h);}}
+function loop(t){
+  if(mode!=="world"){raf=0;return;}
+  var dt=Math.min(0.05,(t-lastT)/1000||0.016);lastT=t;Wd.t+=dt;step(dt);draw();raf=requestAnimationFrame(loop);
+}
+function goTo(h){
+  var x=h.at[0],z=h.at[1];
+  Wd.tx=x;Wd.tz=z;Wd.auto=h;Wd.stuck=0;
+}
+/* pointer: tap = walk, drag = look, pinch = zoom */
+(function(){
+  var ptrs={},n=0,moved=0,pinch=0;
+  cv.addEventListener("pointerdown",function(e){cv.setPointerCapture(e.pointerId);ptrs[e.pointerId]=[e.clientX,e.clientY];n=Object.keys(ptrs).length;moved=0;
+    if(n===2){var k=Object.keys(ptrs),p=ptrs[k[0]],q=ptrs[k[1]];pinch=Math.hypot(p[0]-q[0],p[1]-q[1]);}});
+  cv.addEventListener("pointermove",function(e){
+    if(!ptrs[e.pointerId])return;var o=ptrs[e.pointerId],dx=e.clientX-o[0],dy=e.clientY-o[1];ptrs[e.pointerId]=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);
+    if(n===2){var k=Object.keys(ptrs),p=ptrs[k[0]],q=ptrs[k[1]],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pinch&&d)Wd.dist=Math.min(260,Math.max(60,Wd.dist*pinch/d));pinch=d;}
+    else{Wd.yaw-=dx*0.008;Wd.pitch=Math.min(1.35,Math.max(0.38,Wd.pitch+dy*0.006));}
+  });
+  function up(e){
+    var was=ptrs[e.pointerId];delete ptrs[e.pointerId];n=Object.keys(ptrs).length;if(n<2)pinch=0;
+    if(!was||moved>8||e.type!=="pointerup")return;
+    var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,i;
+    for(i=drawnSpots.length-1;i>=0;i--){var b=drawnSpots[i].box;if(x>=b[0]-6&&x<=b[2]+6&&y>=b[1]-6&&y<=b[3]+14){goTo(drawnSpots[i].h);return;}}
+    var g=ground(view(),x,y);if(!g)return;
+    Wd.tx=Math.max(2,Math.min(PW-2,g[0]));Wd.tz=Math.max(2,Math.min(PH-2,g[1]));Wd.auto=null;Wd.stuck=0;
+  }
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  cv.addEventListener("wheel",function(e){e.preventDefault();Wd.dist=Math.min(260,Math.max(60,Wd.dist*(e.deltaY>0?1.1:0.9)));},{passive:false});
+  var KEY={ArrowUp:"up",w:"up",W:"up",ArrowDown:"down",s:"down",S:"down",ArrowLeft:"left",a:"left",A:"left",ArrowRight:"right",d:"right",D:"right"};
+  window.addEventListener("keydown",function(e){if(mode==="world"&&KEY[e.key]&&!document.querySelector("dialog[open]")){Wd.keys[KEY[e.key]]=true;e.preventDefault();}});
+  window.addEventListener("keyup",function(e){if(KEY[e.key])Wd.keys[KEY[e.key]]=false;});
+  $("zin").addEventListener("click",function(){Wd.dist=Math.max(60,Wd.dist*0.82);});
+  $("zout").addEventListener("click",function(){Wd.dist=Math.min(260,Wd.dist*1.22);});
+  window.addEventListener("resize",sizeCanvas);
+})();
+function setMode(m){
+  mode=m;$("world").style.display=m==="world"?"block":"none";$("chat").style.display=m==="thread"?"flex":"none";
+  if(m==="world"){window.scrollTo(0,0);renderDock();sizeCanvas();if(!raf){lastT=performance.now();raf=requestAnimationFrame(loop);}}
+}
+function nextQuest(){return S.quests[S.qi+1];}
+function buildSpots(){
+  spots=HR.BOARDS.map(function(b){return {board:b,at:b.at,label:"📋 "+b.title,done:!!S.read[b.id]};});
+  var q=nextQuest();if(q)spots.push({thread:q,at:q.at,label:"📱 "+(31+HR.rint(Math.random,40,180))+" new"});
+}
+function renderDock(){
+  if(mode!=="world")return;
+  var dock=$("dock"),q=nextQuest();dock.innerHTML="";
+  var cards=Object.keys(S.read).length;
+  dock.appendChild(el("div","ask","📱 The group is blowing up near <b>"+esc(q.place)+"</b>: "+q.icon+" "+esc(q.title)+". 📋 Boards read: <b>"+cards+"/"+HR.BOARDS.length+"</b>"));
+  if(near&&near.board){var b1=el("button","btn","📋 Read the board: "+esc(near.board.title));b1.type="button";b1.addEventListener("click",function(){openSpot(near);});dock.appendChild(b1);}
+  else if(near&&near.thread){var b2=el("button","btn","📱 Open the group");b2.type="button";b2.addEventListener("click",function(){openSpot(near);});dock.appendChild(b2);}
+  else{var b3=el("button","btn ghost sm","Walk me to the 📱");b3.type="button";b3.addEventListener("click",function(){var h=spots[spots.length-1];if(h&&h.thread)goTo(h);});dock.appendChild(b3);}
+  sizeCanvas();
+}
+function openSpot(h){if(!h)return;if(h.board)openBoard(h);else if(h.thread)openThread();}
+function openBoard(h){
+  var b=h.board,d=$("board"),first=!S.read[b.id];
+  S.read[b.id]=true;h.done=true;if(b.card)S.cards[b.card]=true;
+  var html='<h2 style="margin-top:0">'+b.icon+" "+esc(b.title)+'</h2><span class="stamp s-fact">Fact · on record</span><p><b>On paper:</b></p>';
+  b.facts.forEach(function(f){html+="<p>"+esc(f)+"</p>";});
+  html+='<p class="small muted">Source: '+esc(b.source)+" · "+ARCH+". A plan shows what was approved; what was built may differ.</p>";
+  html+='<p style="margin-bottom:2px"><b>Aur asal me? Your own tick, kept only in this browser:</b></p><div class="seg" id="seg">'+
+    ["Haan, dekha h","Pta nai","Nai dikha"].map(function(t,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(S.ticks[b.id]===i?"true":"false")+'">'+t+"</button>";}).join("")+"</div>";
+  html+='<p class="small muted">The game does not know what is there today. Only you do.</p>';
+  if(first&&b.card)html+='<p class="small"><span class="stamp s-fact">Card kept</span> You can put this fact on the table in a thread.</p>';
+  html+='<form method="dialog"><button class="btn">Close</button></form>';
+  d.innerHTML=html;
+  Array.prototype.forEach.call(d.querySelectorAll("#seg button"),function(btn){btn.addEventListener("click",function(){S.ticks[b.id]=+btn.dataset.i;Array.prototype.forEach.call(d.querySelectorAll("#seg button"),function(x){x.setAttribute("aria-pressed",x===btn?"true":"false");});});});
+  Wd.keys={};d.showModal();renderDock();
+}
+
+/* ================= the group thread ================= */
 function sys(text,big){var e=el("div","sys"+(big?" big":""),esc(text));$("chat").appendChild(e);scrollDown();return e;}
 function voiceOf(r,text){
   if(!r) return text;
@@ -581,7 +884,7 @@ function msg(o){
   if(!o.me) m.appendChild(el("div","who",'<span style="color:'+(o.color||"var(--muted)")+'">'+esc(o.who)+"</span>"));
   m.appendChild(el("div","txt",esc(o.text)));
   if(o.src) m.appendChild(el("span","src",esc(o.src)));
-  if(o.stamp){var st=el("span","stamp "+o.stamp[0],esc(o.stamp[1]));m.appendChild(el("div","",""));m.lastChild.appendChild(st);}
+  if(o.stamp){var w=el("div","","");w.appendChild(el("span","stamp "+o.stamp[0],esc(o.stamp[1])));m.appendChild(w);}
   $("chat").appendChild(m);scrollDown();return m;
 }
 async function says(o){
@@ -591,6 +894,7 @@ async function says(o){
 function rivalMsg(r,text,extra){var o={who:r.e+" "+r.name,color:r.color,text:voiceOf(r,text)};if(extra)for(var k in extra)o[k]=extra[k];return says(o);}
 function extraMsg(name,text){return says({who:"· "+name,text:text});}
 function fmt(n,icon){if(!n)return "";return '<span class="'+(n>0?"up":"down")+'">'+icon+" "+(n>0?"+":"−")+Math.abs(n)+"</span>";}
+function srcLine(f){return "Source: "+f.source+(f.recordDate?", "+f.recordDate:"")+" · "+ARCH;}
 function ledger(res,opt){
   var d=res.d,h="";
   h+='<div class="nums">'+(fmt(d.me,"⭐ You")||'<span class="muted">⭐ You 0</span>')+fmt(d.soc,"🏢 Everyone")+(d.heat?'<span class="'+(d.heat>0?"down":"up")+'">🌡 Heat '+(d.heat>0?"+":"−")+Math.abs(d.heat)+"</span>":"")+"</div>";
@@ -610,7 +914,7 @@ function choose(ask,opts){
       var h='<span class="stamp '+st[0]+'">'+st[1]+"</span>";
       if(o.kind==="guess") h+='<span class="t"><b>'+esc(o.label)+'</b></span><span class="g">'+esc(o.text)+"</span>";
       else if(o.kind==="shortcut") h+='<span class="t"><b>'+esc(o.label)+'</b></span><span class="g">Good for you: '+esc(o.gain)+"</span>";
-      else if(o.kind==="fact") h+='<span class="t"><b>'+esc(o.fact.text)+'</b></span><span class="g">Then you say: '+esc(o.text)+"</span>";
+      else if(o.kind==="fact") h+='<span class="t">'+esc(o.fact.text)+"</span>";
       else h+='<span class="t">'+esc(o.text)+"</span>";
       b.innerHTML=h;
       b.addEventListener("click",function(){dock.innerHTML="";resolve(o);});
@@ -626,7 +930,6 @@ function next(label){
     dock.appendChild(b);scrollDown();b.focus({preventScroll:true});
   });
 }
-function srcLine(f){return "Source: "+f.source+(f.recordDate?", "+f.recordDate:"")+" · as held in the Hynish Archive, found by "+f.asOf;}
 async function gag(){
   if(S.rng()<0.6){var g=HR.pick(S.rng,HR.GAGS);await extraMsg(g[0],g[1]);}
 }
@@ -651,29 +954,30 @@ async function myMove(opt,res){
 }
 async function playQuest(){
   var q=HR.startQuest(S),d=q.def;hud();
-  var duel=HR.alive(S).length===1;
+  var duel=HR.alive(S).length===1,BL={cls:"blame",stamp:["s-blame","Blame · not proven"]};
   sys((duel?"FINAL DUEL · ":"Thread "+(S.qi+1)+" · ")+d.icon+" "+d.title,true);
+  if(q.receipt)sys("📎 You read the board, so you already hold the record for this one.");
   await sleep(300);
   if(d.open[0]==="help") await says({who:"🛎️ Helpdesk",text:d.open[1]});
   else if(d.open[0]==="admin") await says({who:"🛡️ Admin ji",text:d.open[1]});
   else await rivalMsg(q.opener,d.open[1]);
-  var al=HR.alive(S);
-  for(var i=0;i<d.chatter.length&&i<(d.id==="election"?4:3);i++){
-    if(d.id==="election"){await says({who:(i%2===0?"☕ Chai Fan":"🥟 Samosa Fan"),text:d.chatter[i],cls:"blame",stamp:["s-blame","Blame · not proven"]});}
+  for(var i=0;i<d.chatter.length&&i<(d.id==="admin"?4:3);i++){
+    if(d.id==="admin"){await says({who:(i%2===0?"☕ Chai Fan":"🥟 Samosa Fan"),text:d.chatter[i],cls:"blame",stamp:BL.stamp});}
     else await extraMsg(["Any Update?","Plus One","Good Morning Ji"][i%3],d.chatter[i]);
   }
   /* round 1: the spark */
-  await rivalMsg(q.attacker,d.r1.atk,{cls:"blame",stamp:["s-blame","Blame · not proven"]});
+  await rivalMsg(q.attacker,d.r1.atk,BL);
   var opt=await choose("That was aimed at you. Your reply?",HR.options(S));
   var res=HR.apply(S,opt);await myMove(opt,res);
   if(S.over||q.locked) return;
   await gag();
   /* round 2: the trick */
-  var tm=await rivalMsg(q.trickster,d.r2.txt);
+  var tm=await rivalMsg(q.trickster,d.r2.txt,d.r2.blame?BL:null);
+  if(d.r2.note)sys(d.r2.note);
   opt=await choose("Read that again. What is the trick in it?",HR.options(S));
   res=HR.apply(S,opt);
   var T=HR.TRICKS[d.r2.trick];
-  tm.classList.add("trick");tm.appendChild(el("div","",'<span class="stamp s-trick">Trick · '+esc(T.name)+"</span>"));
+  tm.classList.add("trick");var tw=el("div","","");tw.appendChild(el("span","stamp s-trick","Trick · "+esc(T.name)));tm.appendChild(tw);
   $("chat").appendChild(el("div","ledger",(res.correct?"<b>👁 Caught.</b> ":res.forgiven?"<b>Missed, forgiven once.</b> ":"<b>Missed.</b> ")+"It was the <b>"+esc(T.name)+"</b>. "+esc(T.what)));
   ledger(res,opt);hud();
   if(res.locked){sys("🔒 Admin ji ne group lock kr diya. Ab sab chup.",true);}
@@ -684,8 +988,12 @@ async function playQuest(){
   opt=await choose("Nobody is watching this one. What do you do?",HR.options(S));
   res=HR.apply(S,opt);await myMove(opt,res);
 }
+function evHtml(win){
+  var K={record:["s-fact","On record"],court:["s-fact","Court record"],report:["s-rep","Reported"],claim:["s-rep","Reported claim"],context:["s-rep","Context"]};
+  return '<div class="ev">'+win.ev.map(function(e){var k=K[e[1]];return '<div class="'+(k[0]==="s-fact"?"rec":"")+'"><span class="d">'+esc(e[0])+'</span> <span class="stamp '+k[0]+'">'+k[1]+"</span><br>"+esc(e[2])+' <span class="muted">('+esc(e[3])+")</span></div>";}).join("")+"</div>";
+}
 async function questEnd(){
-  var out=HR.endQuest(S),r=out.rec;hud();
+  var out=HR.endQuest(S),r=out.rec,win=HR.WINDOWS[r.win];hud();
   var c=el("div","card qcard");
   var h="<h3>"+r.icon+" Thread closed · "+r.msgs+" messages</h3>";
   h+="<div>"+(r.resolved?'<span class="up"><b>Fixed.</b></span> ':'<span class="down"><b>Still broken.</b></span> ')+esc(r.line)+"</div>";
@@ -697,43 +1005,64 @@ async function questEnd(){
   if(out.out==="you") sys("Lowest standing: you. You left.");
   else if(out.out&&S.grace){S.grace=false;sys("You had the lowest standing. First thread, so the group let it pass. "+out.out.e+" "+out.out.name+" left instead.");}
   else if(out.out) sys(out.out.e+" "+out.out.name+" had the lowest standing and left the group.");
+  var m=el("div","card qcard",'<h3>⏳ Meanwhile, on the record</h3><div class="small">This thread took up '+esc(win.label)+". In those months, outside the group:</div>"+evHtml(win)+'<div class="small muted" style="margin-top:8px">Real entries, '+esc(ARCH)+". A report says what was reported, not what was proved. None of this is about the invented thread above.</div>");
+  $("chat").appendChild(m);
   scrollDown();
 }
-async function run(){
-  S=HR.newGame(avatar);$("chat").innerHTML="";$("dock").innerHTML="";show("s-game");hud();
-  sys("You are in the group now");
-  sys("Six members are active. After each thread, the lowest ⭐ leaves.");
-  while(!S.over){
-    await playQuest();
-    await questEnd();
-    if(S.over) break;
-    await next(HR.alive(S).length===1?"Enter the final duel":"Next thread");
-  }
-  await next("See the mirror");
-  ending();
+async function openThread(){
+  Wd.keys={};Wd.tx=null;setMode("thread");$("chat").innerHTML="";
+  await playQuest();
+  await questEnd();
+  if(S.over){await next("See the mirror");ending();}
+  else{await next("Back to the society");enterWorld();}
+}
+function enterWorld(first){
+  near=null;buildSpots();setMode("world");hud();
+  var q=nextQuest();
+  $("hint").style.opacity=1;
+  $("hint").innerHTML=first?"<b>You are at the gate.</b> Tap the ground to walk. Drag to look around. 📋 boards show what is on paper. The 📱 is where the group is fighting.":"<b>"+esc(HR.WINDOWS[S.qi+1].start)+".</b> The group has moved on to "+q.icon+" "+esc(q.title)+", near "+esc(q.place)+". Read a board on the way if you like.";
+  Wd.moved=false;if(!first)setTimeout(function(){$("hint").style.opacity=0;},fast?0:6000);
+}
+function run(){
+  S=HR.newGame(avatar);S.read={};
+  Wd.px=8;Wd.pz=60;Wd.tx=null;Wd.yaw=-1.05;Wd.pitch=0.72;Wd.dist=120;
+  $("chat").innerHTML="";$("dock").innerHTML="";show("s-game");enterWorld(true);
 }
 function best(){try{return JSON.parse(localStorage.getItem("hr_best")||"null");}catch(e){return null;}}
 function saveBest(){try{var b=best();var sc=S.me+S.soc;if(!b||sc>b.sc)localStorage.setItem("hr_best",JSON.stringify({sc:sc,me:S.me,soc:S.soc,end:S.over}));}catch(e){}}
 function ending(){
-  saveBest();
+  mode="end";saveBest();
   var E=ENDINGS[S.over],h="";
   var fixed=S.history.filter(function(x){return x.resolved;}).length,total=S.history.length;
+  var msgs=S.history.reduce(function(a,x){return a+x.msgs;},0),evs=S.history.reduce(function(a,x){return a+HR.WINDOWS[x.win].ev.length;},0);
   h+='<div class="crown">'+E.e+"</div><h1>"+esc(E.t)+"</h1><p>"+esc(E.p)+"</p>";
   h+='<div class="tiles"><div class="tile"><span class="small muted">⭐ My win</span><b>'+S.me+'</b></div><div class="tile"><span class="small muted">🏢 Our society</span><b>'+S.soc+'</b></div><div class="tile"><span class="small muted">Fixed</span><b>'+fixed+"/"+total+"</b></div></div>";
   h+="<h2>The mirror</h2>";
-  h+='<div class="card small"><div>🔥 Blames you threw: <b>'+S.blames+"</b>"+(S.blames?" · proven: <b>0</b>"+(S.backfires?" · came back at you: <b>"+S.backfires+"</b>":""):"")+"</div>";
+  h+='<div class="card small"><div>💬 Messages the group spent: <b>'+msgs.toLocaleString("en-IN")+"</b> · things fixed: <b>"+fixed+"</b></div>";
+  h+="<div>⏳ Real entries that went by on the record meanwhile: <b>"+evs+"</b></div>";
+  h+="<div>🔥 Blames you threw: <b>"+S.blames+"</b>"+(S.blames?" · proven: <b>0</b>"+(S.backfires?" · came back at you: <b>"+S.backfires+"</b>":""):"")+"</div>";
   h+="<div>👁 Tricks caught: <b>"+S.eye+"</b> · missed: <b>"+S.missed+"</b></div>";
-  h+="<div>📎 Facts you put on the table: <b>"+S.facts+"</b></div>";
+  h+="<div>📋 Boards you read: <b>"+Object.keys(S.read).length+"/"+HR.BOARDS.length+"</b> · 📎 facts you put on the table: <b>"+S.facts+"</b></div>";
   h+="<div>🚪 Members who left while we argued: <b>"+(1312-S.members)+"</b></div></div>";
+  h+="<h2>On paper, and your own tick</h2><div class=\"mirror\">";
+  var TK=["Haan, dekha h","Pta nai","Nai dikha"];
+  HR.BOARDS.forEach(function(b){
+    var rd=S.read[b.id];
+    h+='<div class="card small"><b>'+b.icon+" "+esc(b.title)+"</b><br>"+(rd?esc(b.facts[0])+'<br><span class="muted">Source: '+esc(b.source)+"</span><br>Your tick: <b>"+(S.ticks[b.id]==null?"not ticked":TK[S.ticks[b.id]])+"</b>":'<span class="muted">You walked past this board without reading it.</span>')+"</div>";
+  });
+  h+="</div>";
   if(S.shortcuts.length){
     h+="<h2>Shortcuts you took, and who paid</h2><div class=\"mirror\">";
     S.shortcuts.forEach(function(id){var q=S.quests.filter(function(x){return x.id===id;})[0];h+='<div class="card small"><b>'+q.icon+" "+esc(q.r3.sc[0])+"</b><br>Good for you: "+esc(q.r3.sc[2])+"<br><span class=\"no\">Paid by others:</span> "+esc(q.r3.sc[3])+"</div>";});
     h+="</div>";
   }
-  h+="<h2>What we argued about, and what got fixed</h2><div class=\"mirror\">";
-  S.history.forEach(function(r){h+='<div class="card small"><b>'+r.icon+" "+esc(r.title)+"</b> · "+r.msgs+" messages"+(r.locked?" · 🔒 locked":"")+"<br>"+(r.resolved?'<span class="ok">Fixed.</span> ':'<span class="no">Still broken.</span> ')+esc(r.line)+"</div>";});
+  h+="<h2>What we argued about, and what went by</h2><div class=\"mirror\">";
+  S.history.forEach(function(r){var w=HR.WINDOWS[r.win];
+    h+='<div class="card small"><b>'+r.icon+" "+esc(r.title)+"</b> · "+r.msgs+" messages"+(r.locked?" · 🔒 locked":"")+"<br>"+(r.resolved?'<span class="ok">Fixed.</span> ':'<span class="no">Still broken.</span> ')+esc(r.line)+
+       '<br><span class="muted">Meanwhile, '+esc(w.label)+":</span>"+evHtml(w)+"</div>";});
   h+="</div>";
   h+="<h2>What this game is saying</h2><ul class=\"say small\">";
+  h+="<li>Read the boards. You cannot ask for what you have never read.</li>";
   h+="<li>A blame costs nothing to send and nobody can check it. That is why groups are full of them. The stamp means exactly this: <b>said, not shown</b>.</li>";
   h+="<li>Watch for the <b>Time-Machine Question</b>. When a question is answered with \"where were you five years ago?\", the first question is still unanswered. Nobody can go back in time, and that is why it gets asked. We all do it.</li>";
   h+="<li>The loudest threads are about people. The lift, the drain and the damp wall get the fewest messages and stay broken the longest.</li>";
@@ -742,11 +1071,11 @@ function ending(){
   h+='<p class="small muted" id="shared" aria-live="polite"></p>';
   h+='<p class="small muted" style="margin-top:16px">'+$("notice").innerHTML+' <a href="#" id="how3">Where the facts come from</a></p>';
   $("end").innerHTML=h;show("s-end");
-  $("again").addEventListener("click",function(){show("s-title");});
+  $("again").addEventListener("click",function(){mode="title";show("s-title");initTitle();});
   $("how3").addEventListener("click",function(e){e.preventDefault();$("dlg").showModal();});
   $("share").addEventListener("click",function(){
     var url=location.origin+location.pathname+"#r="+S.me+"."+S.soc+"."+fixed+"."+total;
-    var text="I played Hynish Royale: ⭐ "+S.me+" for me, 🏢 "+S.soc+" for the society, "+fixed+"/"+total+" things fixed. Can you win the group without wrecking it? "+url;
+    var text="I played Hynish Royale: ⭐ "+S.me+" for me, 🏢 "+S.soc+" for the society, "+fixed+"/"+total+" things fixed. Can you win the group without wrecking the place? "+url;
     var done=function(){$("shared").textContent="Link copied. Paste it in a chat.";};
     if(navigator.share){navigator.share({title:"Hynish Royale",text:text}).catch(function(){});}
     else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){$("shared").textContent=text;});}
@@ -765,10 +1094,15 @@ function initTitle(){
   if(m) $("challenge").innerHTML='<div class="banner"><b>A neighbour challenged you.</b><br>They scored ⭐ '+(+m[1])+" for themselves and 🏢 "+(+m[2])+" for the society, with "+(+m[3])+"/"+(+m[4])+" things fixed. Can you beat both numbers?</div>";
   else{var b=best();if(b) $("challenge").innerHTML='<p class="small muted">Your best here: ⭐ '+(+b.me)+" · 🏢 "+(+b.soc)+"</p>";}
 }
+buildWorld();
+$("notice2").innerHTML=$("notice").innerHTML;
 $("start").addEventListener("click",function(){run();});
 $("how").addEventListener("click",function(){$("dlg").showModal();});
-$("help2").addEventListener("click",function(){$("dlg").showModal();});
-window.HR_UI={setFast:function(v){fast=!!v;}};
+$("help2").addEventListener("click",function(){Wd.keys={};$("dlg").showModal();});
+/* hooks for testing only */
+window.HR_UI={setFast:function(v){fast=!!v;},state:function(){return {mode:mode,px:Wd.px,pz:Wd.pz,near:near?(near.board?near.board.id:"thread"):null,qi:S&&S.qi,over:S&&S.over,read:S&&Object.keys(S.read)};},
+  jump:function(id){var h=spots.filter(function(s){return id==="thread"?s.thread:(s.board&&s.board.id===id);})[0];if(h){Wd.px=h.at[0];Wd.pz=h.at[1]+2;Wd.tx=null;step(0);}return !!h;},
+  open:function(){openSpot(near);}};
 initTitle();
 })();
 </script>
