@@ -1,13 +1,13 @@
 # Hynish Royale
 
-Rule pehle, flat baad me.
+Group mute kiya tha? Kalesh ne aapko unmute kr diya.
 
-A small browser game about fairness between neighbours. Each round is one invented fight over something shared: a lift, a court, a garbage pickup, a party's music. You pick the rule first. Then a lottery tells you which home you are, and every window in a simple 3D model changes colour to show how that imaginary home fared.
+A time-pass 3D browser game. You get one of five invented homes and walk a housing society for a year. Six times the group chat flares up over something shared: a garbage pickup, a festival, thirsty plants in the heat, a power cut, what to build in a park corner, firecrackers. Four neighbours say four things. You can look at two clues in the world, ask a question, and back one line. The society then shows who that line left out: windows change colour, the crowd thins, lights go off.
 
 Play: https://protbhai.github.io/hynish-royale/
 
-**Parody. Nothing here is real except the map.** Every character, home, proposal, rule, chat line, score and window colour in this game is invented. None stands for a real person, flat, tower, office or group, and nothing here says what happens in any real society. The only real thing is the layout of the 3D model, a rough schematic traced from a site plan, with approximate positions and shapes. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.
+**Everything here is hypothetical except the map.** The game is inspired by the kind of group-chat fights every housing society has. Every person, event, line, clue, number, score and window colour in it is invented. None stands for a real person, flat, tower, office or group, and nothing here says what happens in any real society. The neighbours' nicknames are dealt afresh in every game and none is used twice in one game, so no name is tied to any line. The only real thing is the layout of the 3D model, a rough sketch traced from a site plan, with approximate positions and shapes. Not made by, for or on behalf of any association, panel, builder or company. Not legal advice.
 
-The layout is a rough schematic traced from the site plan of a housing project at Plot GH-08A, Sector-1, Greater Noida West. Positions and shapes are approximate.
+The layout is a rough sketch traced from the site plan of a housing project at Plot GH-08A, Sector-1, Greater Noida West.
 
-One static page, no libraries. No accounts, no tracking, no cookies, no chat between players. The best score stays in the player's own browser.
+One static page, no libraries. No accounts, no tracking, no cookies, no chat between players. Nothing a player does leaves their own browser.
