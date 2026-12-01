@@ -12,4 +12,6 @@ The game moved to that address on 1 December 2026. This repository's page only f
 
 The layout is a rough sketch traced from the site plan of a housing project at Plot GH-08A, Sector-1, Greater Noida West.
 
-One static page, no libraries; the world is drawn in 3D by the page itself. No accounts, no tracking, no cookies, no chat between players. Nothing a player does leaves their own browser.
+One static page, no libraries; the world is drawn in 3D by the page itself. No accounts, no cookies.
+
+Solo play sends nothing. Live mode at 9tak.com/hynishroyale sends only preset button presses and a random id that lasts one visit. The server sees your network address in memory to limit repeat presses and never stores it. There is no typing; players see each other's preset moves under game nicknames. Each kalesh's records are deleted when it closes. Results are not a poll: one person can play as several characters.
